@@ -7,7 +7,10 @@
         "http://localhost:3000/",
         "http://localhost:3000/lowongan",
         "http://localhost:3000/lowongan/frontend-engineer-bali",
-        "http://localhost:3000/perusahaan"
+        "http://localhost:3000/perusahaan",
+        "http://localhost:3000/privasi",
+        "http://localhost:3000/ketentuan",
+        "http://localhost:3000/hak-data"
       ],
       "numberOfRuns": 1,
       "settings": {

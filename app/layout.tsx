@@ -24,7 +24,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </header>
         <div id="main-content">{children}</div>
         <footer className="mt-20 border-t border-[var(--line)] py-10 text-sm text-[var(--muted)]">
-          <div className="shell flex flex-wrap justify-between gap-4"><p>© 2026 LokerBali</p><p>Lowongan Bali yang jelas, aman, dan mudah ditemukan.</p></div>
+          <div className="shell flex flex-wrap justify-between gap-6">
+            <div><p>© 2026 LokerBali</p><p className="mt-2">Lowongan Bali yang jelas, aman, dan mudah ditemukan.</p></div>
+            <nav aria-label="Informasi hukum" className="flex flex-wrap items-start gap-5 font-semibold">
+              <Link href="/privasi">Privasi</Link>
+              <Link href="/ketentuan">Ketentuan</Link>
+              <Link href="/hak-data">Hak data</Link>
+            </nav>
+          </div>
         </footer>
       </body>
     </html>

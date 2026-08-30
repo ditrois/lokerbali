@@ -11,16 +11,17 @@ export default function Home() {
             <p className="mb-5 text-sm font-black uppercase tracking-[.22em] text-[var(--green)]">Kerja bagus dimulai di sini</p>
             <h1 className="max-w-3xl text-5xl font-black leading-[1.02] tracking-tight md:text-7xl">Temukan pekerjaan yang cocok dengan hidupmu di Bali.</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">Lowongan lokal yang diperiksa, informasi yang jelas, dan akses langsung ke perusahaan.</p>
-            <form action="/lowongan" className="mt-9 flex max-w-2xl flex-col gap-3 rounded-3xl bg-white p-3 shadow-xl sm:flex-row">
-              <input name="q" aria-label="Cari posisi atau perusahaan" placeholder="Posisi atau perusahaan" className="min-w-0 flex-1 rounded-2xl px-5 py-4 outline-none" />
-              <button className="pill bg-[var(--green)] px-7 py-4 font-bold text-white">Cari lowongan</button>
+            <form action="/lowongan" role="search" className="mt-9 flex max-w-2xl flex-col gap-3 rounded-3xl bg-white p-3 shadow-xl sm:flex-row">
+              <label htmlFor="home-search" className="sr-only">Posisi atau perusahaan</label>
+              <input id="home-search" name="q" type="search" autoComplete="off" placeholder="Posisi atau perusahaan" className="min-w-0 flex-1 rounded-2xl px-5 py-4" />
+              <button type="submit" className="pill bg-[var(--green)] px-7 py-4 font-bold text-white">Cari lowongan</button>
             </form>
           </div>
           <div className="rounded-[2.5rem] bg-[var(--ink)] p-9 text-white shadow-2xl">
             <p className="text-sm uppercase tracking-widest text-[var(--lime)]">Untuk perusahaan</p>
             <h2 className="mt-4 text-3xl font-black">Jangkau talenta Bali lebih cepat.</h2>
             <p className="mt-4 leading-7 text-white/70">Satu kali publikasi di website, lalu lowongan siap didistribusikan ke kanal sosial LokerBali.</p>
-            <Link href="/perusahaan" className="mt-8 inline-block rounded-full bg-[var(--lime)] px-6 py-3 font-bold text-[var(--ink)]">Pelajari caranya</Link>
+            <Link href="/perusahaan" className="cta-lime mt-8 inline-block rounded-full bg-[var(--lime)] px-6 py-3 font-bold">Pelajari caranya</Link>
           </div>
         </div>
       </section>

@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  EMPLOYER
+  ADMIN
+}
+
+enum JobStatus {
+  DRAFT
+  AWAITING_PAYMENT
+  UNDER_REVIEW
+  REVISION_REQUIRED
+  SCHEDULED
+  PUBLISHED
+  EXPIRED
+  REJECTED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REJECTED
+  REFUNDED
+}
+
+enum AutopostStatus {
+  PENDING
+  PROCESSING
+  SUCCEEDED
+  PARTIAL
+  FAILED
+}
+
+enum ResultStatus {
+  PENDING
+  PROCESSING
+  SUCCEEDED
+  FAILED
+}
+
+model User {
+  id              String           @id @default(cuid())
+  email           String           @unique
+  passwordHash    String?
+  role            UserRole         @default(EMPLOYER)
+  suspendedAt     DateTime?
+  employerProfile EmployerProfile?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+model EmployerProfile {
+  id          String    @id @default(cuid())
+  userId      String    @unique
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName String
+  legalName   String?
+  phone       String?
+  website     String?
+  logoUrl     String?
+  verifiedAt  DateTime?
+  jobs        Job[]
+  orders      Order[]
+}
+
+model Job {
+  id                 String             @id @default(cuid())
+  employerId         String
+  employer           EmployerProfile    @relation(fields: [employerId], references: [id])
+  slug               String             @unique
+  title              String
+  description        String
+  region             String
+  category           String
+  workType           String
+  workplace          String
+  salaryMin          Int?
+  salaryMax          Int?
+  applicationMethod  String
+  applicationTarget  String
+  status             JobStatus          @default(DRAFT)
+  publicationVersion Int                @default(0)
+  publishedAt        DateTime?
+  expiresAt          DateTime?
+  order              Order?
+  moderationReviews  ModerationReview[]
+  autopostJobs       AutopostJob[]
+  reports            JobReport[]
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+}
+
+model PostingPlan {
+  id           String  @id @default(cuid())
+  name         String  @unique
+  price        Int
+  durationDays Int
+  active       Boolean @default(true)
+  orders       Order[]
+}
+
+model Order {
+  id                   String          @id @default(cuid())
+  employerId           String
+  employer             EmployerProfile @relation(fields: [employerId], references: [id])
+  jobId                String          @unique
+  job                  Job             @relation(fields: [jobId], references: [id])
+  planId               String
+  plan                 PostingPlan     @relation(fields: [planId], references: [id])
+  priceSnapshot        Int
+  durationDaysSnapshot Int
+  payments             Payment[]
+  createdAt            DateTime        @default(now())
+}
+
+model Payment {
+  id          String        @id @default(cuid())
+  orderId     String
+  order       Order         @relation(fields: [orderId], references: [id])
+  status      PaymentStatus @default(PENDING)
+  evidenceUrl String?
+  verifiedAt  DateTime?
+  createdAt   DateTime      @default(now())
+}
+
+model ModerationReview {
+  id        String   @id @default(cuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id])
+  decision  String
+  notes     String?
+  createdAt DateTime @default(now())
+}
+
+model SocialChannel {
+  id      String           @id @default(cuid())
+  key     String           @unique
+  name    String
+  active  Boolean          @default(true)
+  results AutopostResult[]
+}
+
+model AutopostJob {
+  id                 String           @id @default(cuid())
+  jobId              String
+  job                Job              @relation(fields: [jobId], references: [id])
+  publicationVersion Int
+  status             AutopostStatus   @default(PENDING)
+  attempts           Int              @default(0)
+  lockedAt           DateTime?
+  availableAt        DateTime         @default(now())
+  results            AutopostResult[]
+  createdAt          DateTime         @default(now())
+
+  @@unique([jobId, publicationVersion])
+}
+
+model AutopostResult {
+  id             String        @id @default(cuid())
+  autopostJobId  String
+  autopostJob    AutopostJob   @relation(fields: [autopostJobId], references: [id], onDelete: Cascade)
+  channelId      String
+  channel        SocialChannel @relation(fields: [channelId], references: [id])
+  status         ResultStatus  @default(PENDING)
+  externalPostId String?
+  externalUrl    String?
+  error          String?
+  attempts       Int           @default(0)
+
+  @@unique([autopostJobId, channelId])
+}
+
+model JobReport {
+  id        String   @id @default(cuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id])
+  reason    String
+  details   String?
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+}

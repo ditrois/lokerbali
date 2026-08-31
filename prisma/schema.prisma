@@ -45,6 +45,12 @@ enum ResultStatus {
   FAILED
 }
 
+enum EmailDeliveryStatus {
+  SENDING
+  SENT
+  FAILED
+}
+
 model User {
   id              String           @id @default(cuid())
   email           String           @unique
@@ -194,4 +200,21 @@ model AuditLog {
   entityId   String
   metadata   Json?
   createdAt  DateTime @default(now())
+}
+
+model EmailDelivery {
+  id                String              @id @default(cuid())
+  idempotencyKey    String              @unique
+  event             String
+  recipient         String
+  status            EmailDeliveryStatus @default(SENDING)
+  attempts          Int                 @default(1)
+  providerMessageId String?
+  lastError         String?
+  sentAt            DateTime?
+  nextAttemptAt     DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@index([status, nextAttemptAt])
 }

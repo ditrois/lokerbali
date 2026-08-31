@@ -9,9 +9,13 @@ LokerBali is a Bali-focused paid job marketplace. Employers create and pay for j
 - SEO metadata and `JobPosting` structured data.
 - Employer landing page and dashboard shell.
 - Prisma domain model for employers, jobs, plans, orders, payments, moderation, reports, audit logs, and per-channel autopost results.
-- Tested publication gates, workflow transitions, and autopost idempotency keys.
+- Tested publication gates, workflow transitions, autopost idempotency keys, and Indonesian transactional email templates.
 
-This PR intentionally does not pretend that production integrations are configured. Authentication, persistent CRUD, manual payment verification, Cloudinary/Zernio/Resend adapters, workers, admin UI, and Railway deployment remain tracked by issue #2.
+This foundation intentionally does not pretend that production integrations are configured. Authentication, persistent CRUD, manual payment verification, Cloudinary/Zernio credentials, workers, admin UI, and Railway deployment remain tracked separately.
+
+## Transactional email
+
+Set `RESEND_API_KEY` and `EMAIL_FROM` to activate the Resend transport. Every business event must supply a stable `idempotencyKey`; the delivery store atomically claims that key and records `SENDING`, `SENT`, or `FAILED`, so a successful email cannot be sent twice and a failed email can be retried. In development, open `/email-previews` to inspect all 13 Indonesian templates. The route returns 404 in production.
 
 ## Local development
 

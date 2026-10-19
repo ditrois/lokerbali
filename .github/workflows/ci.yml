@@ -8,8 +8,30 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  changes:
+    name: Detect relevant changes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.scope.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: scope
+        uses: ditrois/.github/.github/actions/ci-scope@11cbc6979dfe012770b1f188bf2c6a31c7474685
+        with:
+          mode: generic
+
   validate:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -27,3 +49,14 @@ jobs:
       - run: npm run build
       - run: npm run audit:web
       - run: npm audit --omit=dev
+
+  ci-gate:
+    name: CI gate
+    if: always()
+    needs: [changes, validate]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: ditrois/.github/.github/actions/ci-gate@11cbc6979dfe012770b1f188bf2c6a31c7474685
+        with:
+          results: '${{ toJSON(needs) }}'

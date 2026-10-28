@@ -46,12 +46,11 @@ Repeated or concurrent runs preserve IDs, edited names, prices, durations,
 active flags, password hashes, and suspension state. Seeds never update or delete
 existing records. Renaming a plan (its unique seed key) makes its former name a
 new record on a later seed; remove obsolete entries from your config when
-renaming. Operational changes belong in the forthcoming admin console (#12).
+renaming. Operational changes are available in the admin console, including plans, catalogues, and channel configuration.
 Order price/duration snapshots remain unchanged.
 
 Regions/categories are reference catalogues. The existing `Job.region` and
-`Job.category` fields remain strings; wiring form validation and public database
-queries to these catalogues is part of #8/#9. No example jobs or payments are seeded.
+`Job.category` fields remain strings; employer forms validate them against these catalogues, and public search queries PostgreSQL directly. No example jobs or payments are seeded.
 
 ### Plans and social channels
 
@@ -93,8 +92,7 @@ SEED_ADMIN_EMAIL=admin@example.com npm run db:seed
 Replace the example with the intended operator address. Email is trimmed and
 lowercased. No default admin email, shared password, or credential is committed.
 A new admin has `passwordHash: null` and cannot use password login; secure
-activation/reset and verification are follow-up auth work in #6. The seed does
-not send email. If the email already belongs to an `EMPLOYER`, the whole seed
+activation is available through `/akun/lupa` after Resend is configured and the worker is running. The reset link proves mailbox ownership, sets a password, and verifies the email. The seed itself does not send email. If the email already belongs to an `EMPLOYER`, the whole seed
 transaction rolls back instead of granting admin access. An existing admin's
 credentials and suspension remain untouched. Standardized output contains only
 insert counts; errors do not print configuration, emails, or connection strings.
@@ -147,4 +145,4 @@ database and run `npx prisma migrate status`, `npm run db:deploy`, and
 `npm run db:seed` as a smoke check. Check expected row counts and order snapshots
 before switching a local application to the restored database. Backups can contain
 personal data; keep them out of version control and delete disposable copies when
-the drill ends. Production backup, rollback, and restore procedures belong to #20.
+the drill ends. See [the production runbook](production-runbook.md) for production backup, rollback, and restore procedures.

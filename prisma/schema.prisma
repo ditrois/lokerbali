@@ -46,6 +46,7 @@ enum ResultStatus {
 }
 
 enum EmailDeliveryStatus {
+  PENDING
   SENDING
   SENT
   FAILED
@@ -60,6 +61,26 @@ model User {
   employerProfile EmployerProfile?
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
+  name            String           @default("")
+  emailVerifiedAt DateTime?
+  sessionVersion  Int              @default(0)
+  closedAt        DateTime?
+  anonymizedAt    DateTime?
+  retentionHold   Boolean          @default(false)
+  tokens          AccountToken[]
+}
+
+model AccountToken {
+  tokenHash  String    @id
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose    String
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, purpose])
+  @@index([expiresAt])
 }
 
 model EmployerProfile {
@@ -74,6 +95,26 @@ model EmployerProfile {
   verifiedAt  DateTime?
   jobs        Job[]
   orders      Order[]
+  company     Company?
+}
+
+model Company {
+  id          String          @id @default(cuid())
+  employerId  String          @unique
+  employer    EmployerProfile @relation(fields: [employerId], references: [id])
+  slug        String          @unique
+  name        String
+  legalName   String?
+  description String          @default("")
+  email       String?
+  phone       String?
+  website     String?
+  address     String          @default("")
+  logoAssetId String?
+  verifiedAt  DateTime?
+  active      Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
 }
 
 model BaliRegion {
@@ -90,63 +131,102 @@ model JobCategory {
 }
 
 model Job {
-  id                 String             @id @default(cuid())
-  employerId         String
-  employer           EmployerProfile    @relation(fields: [employerId], references: [id])
-  slug               String             @unique
-  title              String
-  description        String
-  region             String
-  category           String
-  workType           String
-  workplace          String
-  salaryMin          Int?
-  salaryMax          Int?
-  applicationMethod  String
-  applicationTarget  String
-  status             JobStatus          @default(DRAFT)
-  publicationVersion Int                @default(0)
-  publishedAt        DateTime?
-  expiresAt          DateTime?
-  order              Order?
-  moderationReviews  ModerationReview[]
-  autopostJobs       AutopostJob[]
-  reports            JobReport[]
-  createdAt          DateTime           @default(now())
-  updatedAt          DateTime           @updatedAt
+  id                   String             @id @default(cuid())
+  employerId           String
+  employer             EmployerProfile    @relation(fields: [employerId], references: [id])
+  slug                 String             @unique
+  title                String
+  description          String
+  region               String
+  category             String
+  workType             String
+  workplace            String
+  salaryMin            Int?
+  salaryMax            Int?
+  applicationMethod    String
+  applicationTarget    String
+  status               JobStatus          @default(DRAFT)
+  publicationVersion   Int                @default(0)
+  publishedAt          DateTime?
+  expiresAt            DateTime?
+  expiryReminderSentAt DateTime?
+  order                Order?
+  moderationReviews    ModerationReview[]
+  autopostJobs         AutopostJob[]
+  reports              JobReport[]
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  summary              String             @default("")
+  qualifications       String             @default("")
+  experience           String             @default("Semua tingkat")
+  revision             Int                @default(0)
+  approvedRevision     Int?
+  scheduledFor         DateTime?
+  scheduleError        String?
+  takenDownAt          DateTime?
+  applications         JobApplication[]
+  socialAssets         SocialAsset[]
+
+  @@index([status, expiresAt, publishedAt])
+  @@index([region, category])
+  @@index([employerId, status])
 }
 
 model PostingPlan {
-  id           String  @id @default(cuid())
-  name         String  @unique
+  id           String   @id @default(cuid())
+  name         String   @unique
   price        Int
   durationDays Int
-  active       Boolean @default(true)
+  active       Boolean  @default(true)
   orders       Order[]
+  description  String   @default("")
+  benefits     String[] @default([])
+  featured     Boolean  @default(false)
+  urgent       Boolean  @default(false)
 }
 
 model Order {
-  id                   String          @id @default(cuid())
-  employerId           String
-  employer             EmployerProfile @relation(fields: [employerId], references: [id])
-  jobId                String          @unique
-  job                  Job             @relation(fields: [jobId], references: [id])
-  planId               String
-  plan                 PostingPlan     @relation(fields: [planId], references: [id])
-  priceSnapshot        Int
-  durationDaysSnapshot Int
-  payments             Payment[]
-  createdAt            DateTime        @default(now())
+  id                    String          @id @default(cuid())
+  employerId            String
+  employer              EmployerProfile @relation(fields: [employerId], references: [id])
+  jobId                 String          @unique
+  job                   Job             @relation(fields: [jobId], references: [id])
+  planId                String
+  plan                  PostingPlan     @relation(fields: [planId], references: [id])
+  priceSnapshot         Int
+  planNameSnapshot      String          @default("")
+  benefitsSnapshot      String[]        @default([])
+  durationDaysSnapshot  Int
+  payments              Payment[]
+  createdAt             DateTime        @default(now())
+  status                String          @default("PENDING")
+  gatewayOrderId        String?         @unique
+  gatewayToken          String?
+  gatewayUrl            String?
+  gatewayStatus         String?
+  lastReconciledAt      DateTime?
+  manualFallbackEnabled Boolean         @default(false)
+  invoiceExpiresAt      DateTime?
+  completedAt           DateTime?
+  featuredSnapshot      Boolean         @default(false)
+  urgentSnapshot        Boolean         @default(false)
 }
 
 model Payment {
-  id          String        @id @default(cuid())
-  orderId     String
-  order       Order         @relation(fields: [orderId], references: [id])
-  status      PaymentStatus @default(PENDING)
-  evidenceUrl String?
-  verifiedAt  DateTime?
-  createdAt   DateTime      @default(now())
+  id                String        @id @default(cuid())
+  orderId           String
+  order             Order         @relation(fields: [orderId], references: [id])
+  status            PaymentStatus @default(PENDING)
+  evidenceUrl       String?
+  verifiedAt        DateTime?
+  createdAt         DateTime      @default(now())
+  evidenceAssetId   String?
+  evidencePurgedAt  DateTime?
+  retentionHold     Boolean       @default(false)
+  provider          String        @default("MANUAL")
+  providerReference String?       @unique
+  decisionReason    String?
+  verifiedBy        String?
 }
 
 model ModerationReview {
@@ -156,14 +236,19 @@ model ModerationReview {
   decision  String
   notes     String?
   createdAt DateTime @default(now())
+  actorId   String?
+  revision  Int      @default(0)
 }
 
 model SocialChannel {
-  id      String           @id @default(cuid())
-  key     String           @unique
-  name    String
-  active  Boolean          @default(true)
-  results AutopostResult[]
+  id         String           @id @default(cuid())
+  key        String           @unique
+  name       String
+  active     Boolean          @default(false)
+  results    AutopostResult[]
+  platform   String?
+  accountId  String?
+  verifiedAt DateTime?
 }
 
 model AutopostJob {
@@ -177,42 +262,63 @@ model AutopostJob {
   availableAt        DateTime         @default(now())
   results            AutopostResult[]
   createdAt          DateTime         @default(now())
+  lockToken          String?
+  leaseExpiresAt     DateTime?
+  finishedAt         DateTime?
+  snapshot           Json?
 
   @@unique([jobId, publicationVersion])
+  @@index([status, availableAt])
 }
 
 model AutopostResult {
-  id             String        @id @default(cuid())
-  autopostJobId  String
-  autopostJob    AutopostJob   @relation(fields: [autopostJobId], references: [id], onDelete: Cascade)
-  channelId      String
-  channel        SocialChannel @relation(fields: [channelId], references: [id])
-  status         ResultStatus  @default(PENDING)
-  externalPostId String?
-  externalUrl    String?
-  error          String?
-  attempts       Int           @default(0)
+  id                     String        @id @default(cuid())
+  autopostJobId          String
+  autopostJob            AutopostJob   @relation(fields: [autopostJobId], references: [id], onDelete: Cascade)
+  channelId              String
+  channel                SocialChannel @relation(fields: [channelId], references: [id])
+  status                 ResultStatus  @default(PENDING)
+  externalPostId         String?
+  externalUrl            String?
+  error                  String?
+  attempts               Int           @default(0)
+  accountIdSnapshot      String?
+  platformSnapshot       String?
+  captionSnapshot        String?
+  providerState          String?
+  lastAttemptAt          DateTime?
+  firstAttemptAt         DateTime?
+  nextAttemptAt          DateTime?
+  requiresReconciliation Boolean       @default(false)
 
   @@unique([autopostJobId, channelId])
 }
 
 model JobReport {
-  id        String   @id @default(cuid())
-  jobId     String
-  job       Job      @relation(fields: [jobId], references: [id])
-  reason    String
-  details   String?
-  createdAt DateTime @default(now())
+  id         String    @id @default(cuid())
+  jobId      String
+  job        Job       @relation(fields: [jobId], references: [id])
+  reason     String
+  details    String?
+  createdAt  DateTime  @default(now())
+  resolvedAt DateTime?
+  resolution String?
+  resolvedBy String?
 }
 
 model AuditLog {
-  id         String   @id @default(cuid())
-  actorId    String?
-  action     String
-  entityType String
-  entityId   String
-  metadata   Json?
-  createdAt  DateTime @default(now())
+  id                   String    @id @default(cuid())
+  actorId              String?
+  action               String
+  entityType           String
+  entityId             String
+  metadata             Json?
+  createdAt            DateTime  @default(now())
+  idempotencyKey       String?   @unique
+  retentionProcessedAt DateTime?
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
 }
 
 model EmailDelivery {
@@ -220,7 +326,7 @@ model EmailDelivery {
   idempotencyKey    String              @unique
   event             String
   recipient         String
-  status            EmailDeliveryStatus @default(SENDING)
+  status            EmailDeliveryStatus @default(PENDING)
   attempts          Int                 @default(1)
   providerMessageId String?
   lastError         String?
@@ -228,6 +334,122 @@ model EmailDelivery {
   nextAttemptAt     DateTime?
   createdAt         DateTime            @default(now())
   updatedAt         DateTime            @updatedAt
+  payloadEncrypted  String?
+  lockedAt          DateTime?
+  lockToken         String?
+  terminalAt        DateTime?
+  firstAttemptAt    DateTime?
 
   @@index([status, nextAttemptAt])
+}
+
+model JobApplication {
+  id             String    @id @default(cuid())
+  jobId          String
+  job            Job       @relation(fields: [jobId], references: [id])
+  name           String?
+  email          String?
+  phone          String?
+  coverLetter    String?
+  resumeAssetId  String?
+  status         String    @default("NEW")
+  consentAt      DateTime
+  privacyVersion String
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  anonymizedAt   DateTime?
+  retentionHold  Boolean   @default(false)
+
+  @@unique([jobId, email])
+  @@index([updatedAt])
+}
+
+model StoredAsset {
+  id           String   @id @default(cuid())
+  purpose      String
+  ownerId      String?
+  jobId        String?
+  mimeType     String
+  size         Int
+  data         Bytes?
+  publicId     String?
+  url          String?
+  resourceType String?
+  temporary    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  @@index([temporary, createdAt])
+}
+
+model SocialAsset {
+  id                 String @id @default(cuid())
+  jobId              String
+  job                Job    @relation(fields: [jobId], references: [id])
+  publicationVersion Int
+  variant            String
+  assetId            String
+  url                String
+  altText            String
+
+  @@unique([jobId, publicationVersion, variant])
+}
+
+model ConsentRecord {
+  id            String    @id @default(cuid())
+  applicationId String?   @unique
+  subjectHash   String?
+  purpose       String
+  version       String
+  createdAt     DateTime  @default(now())
+  anonymizedAt  DateTime?
+}
+
+model DataRequest {
+  id             String    @id @default(cuid())
+  userId         String?
+  subjectHash    String?
+  emailEncrypted String?
+  tokenHash      String?   @unique
+  expiresAt      DateTime?
+  kind           String
+  status         String    @default("PENDING")
+  createdAt      DateTime  @default(now())
+  completedAt    DateTime?
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int      @default(1)
+  resetAt DateTime
+
+  @@index([resetAt])
+}
+
+model FunnelMetric {
+  key      String   @id
+  event    String
+  day      DateTime @db.Date
+  source   String   @default("")
+  medium   String   @default("")
+  campaign String   @default("")
+  count    Int      @default(1)
+
+  @@index([day, event])
+}
+
+model SiteSettings {
+  id                         String   @id @default("default")
+  checkoutEnabled            Boolean  @default(false)
+  manualPaymentInstructions  String   @default("")
+  contactEmail               String   @default("")
+  requireCompanyVerification Boolean  @default(true)
+  requireSalary              Boolean  @default(false)
+  defaultApplicationMethod   String   @default("INTERNAL")
+  updatedAt                  DateTime @updatedAt
+}
+
+model WebhookReceipt {
+  key         String   @id
+  provider    String
+  processedAt DateTime @default(now())
 }

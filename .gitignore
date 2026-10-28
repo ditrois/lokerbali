@@ -8,3 +8,6 @@ coverage
 *.tsbuildinfo
 prisma/seed.local.json
 *.dump
+test-results/
+playwright-report/
+artifacts/

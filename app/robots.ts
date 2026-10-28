@@ -1,0 +1,19 @@
+import type { MetadataRoute } from "next";
+export default function robots(): MetadataRoute.Robots {
+  const origin = process.env.NEXT_PUBLIC_APP_URL;
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: [
+        "/dashboard",
+        "/admin",
+        "/api",
+        "/akun",
+        "/masuk",
+        "/email-previews",
+      ],
+    },
+    ...(origin ? { sitemap: `${origin}/sitemap.xml` } : {}),
+  };
+}

@@ -26,6 +26,14 @@ not a replacement project plan or approval of commercial settings.
 No approved commercial settings have been applied. Checkout defaults to disabled,
 and the default seed creates no packages or live channels.
 
+## Standard package discussion
+
+On 28 October 2026, the user selected a website listing plus verified official
+social channels for Standard, without Featured/Urgent placement. They deferred
+the refund policy and explicitly requested that checkout remain closed. Price
+and duration are still pending competitor research and a user choice; see the
+[sourced comparison and proposed Standard package](standard-package.md).
+
 ## Follow-through that depends on those decisions
 
 - Current orders purchase **one posting per order**. Featured/Urgent are configurable

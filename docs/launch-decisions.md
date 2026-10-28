@@ -1,0 +1,86 @@
+# Launch decisions and access
+
+Checked 28 October 2026 against the existing [MVP plan (#2)](https://github.com/ditrois/lokerbali/issues/2),
+[decision issue (#4)](https://github.com/ditrois/lokerbali/issues/4), their comments,
+[#11](https://github.com/ditrois/lokerbali/issues/11),
+[#21](https://github.com/ditrois/lokerbali/issues/21), and this repository.
+This is the release worksheet for [PR #34](https://github.com/ditrois/lokerbali/pull/34),
+not a replacement project plan or approval of commercial settings.
+
+## Existing proposals and defaults
+
+| Topic | Documented position | What the owner must supply or decide |
+| --- | --- | --- |
+| Packages | #2/#4 name Standard, Featured, Urgent, and bundle/credit packages; commercial amounts and durations are explicitly TBD | For each launch package: name, IDR price, days active, benefits, featured/urgent flags, and whether it is included at launch |
+| Numeric price example | `prisma/seed.example.json` contains an **inactive Rp100,000 / 30-day development fixture**, labelled not approved for sale | Do not treat this fixture as a proposed or approved commercial price; no commercial price proposal was found in the reviewed sources |
+| Manual payment | #2/#11 specify bank transfer/QRIS, evidence upload, and admin approval for MVP | Approved bank/account holder/account number or merchant QRIS/instructions, contact, payment reviewer, and review expectations |
+| Gateway | #21 places gateway adoption after manual MVP; PR #34 implements Midtrans as a candidate adapter | Gateway selection can wait for a manual-payment launch. If adopting Midtrans, approve that choice and provide sandbox access before activation |
+| Refunds | No eligibility rules, amounts, deadlines, or approved refund text were found; #21 requests refund/cancel status mapping | Rules for rejected/unpublished jobs, cancellations, and social-delivery failures; full/partial amounts, fees, request window, responsible operator, and payment-return process |
+| Domain and brand | #4 leaves both open; current LokerBali identity is retained | Approved production origin, ownership/DNS access, and whether the current name/visual identity may launch |
+| Application method | #2 leaves internal form/WhatsApp/email/external choice open; current configurable default is internal | Confirm the default; employers can still choose a supported method per job |
+| Salary | #4 leaves required display open; current default permits omission | Confirm whether a salary range must be supplied |
+| Company verification | #2 asks before checkout versus before publish; current enabled setting checks both | Keep the current before-checkout rule, or specify another stage and verification evidence/reviewer |
+| Social distribution | Official LokerBali accounts only; final accounts depend on Zernio permissions. Instagram/Facebook in the seed example are inactive and unverified | Select actual official accounts/platforms, identify their Zernio account IDs, and approve a designated test target |
+| Operations and privacy | No live admin, support, privacy, payment reviewer, or alert recipient is configured | Bootstrap admin email, support/privacy contact, payment/moderation owner, and alert destination |
+
+No approved commercial settings have been applied. Checkout defaults to disabled,
+and the default seed creates no packages or live channels.
+
+## Follow-through that depends on those decisions
+
+- Current orders purchase **one posting per order**. Featured/Urgent are configurable
+  plan flags. A reusable bundle/credit balance and redemption ledger are not
+  implemented. If bundle credits are retained for launch, specify quantity,
+  eligibility, expiry, and refund/redemption rules, then implement and test that
+  flow under the existing monetization work. A bundle is not just a renamed plan.
+- A publish-only verification rule needs a distinct stage setting: the current
+  boolean controls both checkout and publication. Do not disable it and describe
+  the result as publish-only verification.
+- Approved refund terms must be published in the terms/payment flow before sales.
+  The Midtrans adapter reconciles externally reported refunds, including treating
+  a partial refund as refunded and stopping application intake. It does not issue
+  a refund or determine commercial eligibility. Confirm that behavior if selecting
+  the gateway; implement any required alternative before activation.
+- The current image adapter permits Instagram, Facebook, LinkedIn, X (`twitter`),
+  Threads, Bluesky, Pinterest, Telegram, and Discord. Actual connected accounts
+  must verify successfully. Video-only channels need further media/adapter work.
+
+## Access and ownership needed
+
+| Service | Exact input or action needed | Current evidence |
+| --- | --- | --- |
+| GitHub Actions | The account billing owner resolves failed payments or the approved spending limit, then CI is rerun | [Run 40634422065](https://github.com/ditrois/lokerbali/actions/runs/40634422065) failed before any steps started; annotation says recent account payments failed or the spending limit needs increasing |
+| Railway | Connect the Railway integration or supply an authorized deployment credential through the secret store; identify project and staging/production environment and the intended PostgreSQL/web/worker services | Railway plugin discovery reports `installed: false`; no Railway credential/target variables are configured here |
+| Domain/DNS | Identify the domain/DNS owner and provide access for the approved hostname and Resend verification records | No approved domain or DNS access recorded in #4 |
+| PostgreSQL | Bind the real `DATABASE_URL` in the target services; identify the backup owner and production restore-drill target | Only disposable local databases were verified; no production connection is configured |
+| Resend | Set `RESEND_API_KEY` and a verified `EMAIL_FROM`; identify the sender domain and test/admin mailboxes | Neither variable is configured in this workspace |
+| Cloudinary | Set the intended account's `CLOUDINARY_URL`; authorize public images, authenticated private uploads/downloads, and cleanup testing | No Cloudinary credential is configured here |
+| Zernio | Set `ZERNIO_API_KEY`, connect the selected official accounts with posting permissions, and configure the signed webhook | No Zernio credential or approved connected account is configured here |
+| Midtrans, if selected | Set sandbox `MIDTRANS_SERVER_KEY`, keep `MIDTRANS_PRODUCTION=false`, and identify the merchant/test payment route | Optional for manual MVP; no gateway credential is configured here |
+
+Configure credential values in the authorized service/environment secret store,
+not this worksheet or chat. `AUTH_SECRET`, `CRON_SECRET`, and
+`ZERNIO_WEBHOOK_SECRET` can be generated during authorized setup; they are not
+business decisions. Web and worker must use the same application/encryption
+secret. See the [runbook](production-runbook.md) for rotation and setup details.
+
+The managed environment reports no configured secrets/outbound identities, and a
+presence-only check found none of the production provider/target variables above.
+This does not establish whether the organization already owns those accounts.
+
+## Next steps
+
+1. Return the package/policy choices above and the target project/domain/admin
+   identities. Gateway adoption may be deferred; decide whether bundle credits
+   are included so remaining engineering is explicit.
+2. Have the relevant owners restore Actions capacity and connect the required
+   project/provider access. No billing or security settings were changed here.
+3. Apply approved product terms/configuration and any selected bundle or
+   verification-stage follow-through; rerun CI. Deploy only within the authorized
+   target and scope, then run the runbook's designated acceptance, DNS/SSL,
+   production restore, and alert checks before enabling checkout.
+
+Local verification already passed 101 tests, the production build, seven
+Lighthouse route budgets, the dependency audit, non-root Docker/worker/image
+smoke checks, and an isolated backup/restore. Those checks remain distinct from
+live provider and production acceptance; this inspection made no deployment.

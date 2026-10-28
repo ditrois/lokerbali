@@ -98,6 +98,7 @@ missing providers leave work queued rather than pretending delivery succeeded.
 - [Database setup and non-production restore](docs/database.md)
 - [Railway, provider setup, smoke tests, backups, incidents, and rollback](docs/production-runbook.md)
 - [Implementation status and remaining live-release requirements](docs/implementation-status.md)
+- [Existing product proposals and the exact launch decisions/access needed](docs/launch-decisions.md)
 
 A local test run is not proof of live provider access or a deployed service.
 Issue #4 still owns the approved domain, commercial package settings, final channels,

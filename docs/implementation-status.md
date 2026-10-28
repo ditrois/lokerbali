@@ -13,7 +13,7 @@ production deployment or a live provider test complete.
 | #8 Job workflow | Private draft create/edit/preview/delete, revision guards, submit/review/reject/revise, paid/current-revision publish gates and schedules | Operational smoke test on staging |
 | #9 Marketplace/SEO | PostgreSQL search/filters/pagination, public company pages, sitemap/canonical/OG, active-only JobPosting, private drafts and SEO-safe expired pages | Verify the real domain/URLs after deployment |
 | #10 Applications | Internal form/private CV/consent/notifications/candidate status; guarded WhatsApp/email/HTTPS redirects | Designated candidate/employer live smoke test |
-| #11 Monetization | Admin-editable plans, durable package snapshots, private evidence, approve/reject/re-upload, expired invoice recovery and publish gates | Approved packages and transfer/QRIS instructions; real payment verification smoke test |
+| #11 Monetization | Admin-editable single-post plans, durable package snapshots, private evidence, approve/reject/re-upload, expired invoice recovery and publish gates | Approved packages and transfer/QRIS instructions; real payment verification smoke test; bundle rules and a credit/redemption implementation if included at launch |
 | #12 Admin operations | Company/account/catalogue/plan/channel controls, moderation/payment/report queues, takedown/suspension, audit search, delivery monitoring/reconciliation, legal holds | Bootstrap and activate real admins; confirm operational owners |
 | #13 Social assets/media | Deterministic 1080px square and 1080x1920 story rendering, version reuse, alt/CTA metadata, Cloudinary public/private storage adapter | Real Cloudinary upload/private-download/cleanup test |
 | #14 Zernio | Connected-account verification, image-platform allowlist, per-channel create/get/retry, signed webhook dedup and reconciliation | Official accounts/permissions and an approved live/sandbox publication |
@@ -21,7 +21,7 @@ production deployment or a live provider test complete.
 | #16 Email follow-through | 14 Indonesian templates, encrypted transactional outbox, atomic claims, bounded Resend HTTP requests and stable keys, redacted errors and retry caps | Verify sender domain and designated mailboxes; monitor delivery |
 | #17 Security | Role/ownership checks on mutations, session invalidation, durable rate limits, typed validation, URL/file validation, private asset access, CSP/headers, redacted operational logs | Confirm trusted proxy setup and production secrets |
 | #18 Maintenance | Expiry, reminders, scheduled publishing, payment reconciliation, cleanup and audited retention; protected POST cron or continuous worker | Run the production worker/scheduler and verify alerts/timezone |
-| #19 Test automation | Unit/PostgreSQL/browser coverage, isolated schemas, test-only fixtures, axe checks, CI failure artifacts | Confirm remote CI on the final PR head |
+| #19 Test automation | Unit/PostgreSQL/browser coverage, isolated schemas, test-only fixtures, axe checks, CI failure artifacts | GitHub Actions billing/spending capacity prevents jobs starting; restore capacity and pass CI on the final PR head |
 | #20 Production | Dockerfile/non-root pruned runtime, Railway web/worker configuration, DB health, preflight and production runbook | Railway connection/deployment, domain/SSL, provider access, backup/restore drill and alerts |
 | #21 Gateway | Optional Midtrans invoice/status/cancel adapter, SHA-512 webhook verification, authoritative reconciliation, paid/expired/failed/refunded mapping and safe manual fallback | Business provider choice, sandbox credentials and acceptance, production activation |
 | #22 Privacy follow-through | Published policies, versioned consent, mailbox-confirmed export/deletion, retention/anonymization, legal holds and audit | Confirm operational/legal contacts and exercise production deletion/restore procedures |
@@ -55,13 +55,19 @@ permission, deployment, SSL certificate, backup, or alert has been fabricated.
 
 ## Inputs needed to finish the live release
 
-1. An installed/connected Railway integration (or equivalent configured deployment
+1. A GitHub account billing owner to resolve the Actions payment/spending-limit
+   block, then a successful CI run. No checks have been bypassed.
+2. An installed/connected Railway integration (or equivalent configured deployment
    credentials), the intended project, and the approved domain/DNS access.
-2. Approved package prices/durations/benefits, refund rules, salary/verification
-   policies, and transfer/QRIS instructions or a selected payment provider.
-3. Resend, Cloudinary, Zernio and optional payment sandbox credentials, verified
+3. Approved package prices/durations/benefits, refund rules, salary/verification
+   policies, and transfer/QRIS instructions. Gateway selection is optional for a
+   manual-payment launch. Bundle credits and publish-only verification require
+   further implementation if selected; they are not configuration-only choices.
+4. Resend, Cloudinary, Zernio and optional payment sandbox credentials, verified
    sender/official social accounts, and designated test mailboxes/channels.
 
 These inputs were requested while implementation continued. Repository work can
 be reviewed independently; live acceptance remains open until it is actually run.
 See [the runbook](production-runbook.md) for the exact release and smoke-test steps.
+The [decision and access worksheet](launch-decisions.md) records the existing
+proposals, current defaults, exact missing inputs, and dependent implementation.

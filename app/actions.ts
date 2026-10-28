@@ -245,7 +245,13 @@ export async function checkoutAction(
 ) {
   return execute(async () => {
     const user = await requireUser("EMPLOYER");
-    const order = await checkout(db, user.id, jobId, value(form, "planId"));
+    const order = await checkout(
+      db,
+      user.id,
+      jobId,
+      value(form, "planId"),
+      value(form, "refundPolicySeenHash"),
+    );
     return `/dashboard/order/${order.id}`;
   });
 }
@@ -499,6 +505,7 @@ export async function settingsAction(_: ActionState, form: FormData) {
     await updateSettings(db, user.id, {
       checkoutEnabled: checked(form, "checkoutEnabled"),
       manualPaymentInstructions: value(form, "manualPaymentInstructions"),
+      refundPolicy: value(form, "refundPolicy"),
       contactEmail: value(form, "contactEmail"),
       requireCompanyVerification: checked(form, "requireCompanyVerification"),
       requireSalary: checked(form, "requireSalary"),

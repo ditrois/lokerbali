@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { PrismaClient } from "@prisma/client";
 import sharp from "sharp";
 import { decrypt } from "../lib/security";
-import { testPassword } from "./fixtures";
+import { testPassword, testRefundPolicy } from "./fixtures";
 import type { TransactionalEmail } from "../lib/email/types";
 const db = new PrismaClient();
 test.afterAll(async () => {
@@ -96,14 +96,12 @@ test("registration, verified company, draft, payment review, publication, applic
   const admin = await adminContext.newPage();
   await login(admin, "admin@example.test");
   await admin.goto("/admin/perusahaan");
-  const companyForm = admin
-    .locator("form")
-    .filter({
-      has: admin.getByRole("heading", {
-        name: "Journey Kopi Bali",
-        exact: true,
-      }),
-    });
+  const companyForm = admin.locator("form").filter({
+    has: admin.getByRole("heading", {
+      name: "Journey Kopi Bali",
+      exact: true,
+    }),
+  });
   await companyForm.getByLabel("Perusahaan terverifikasi").check();
   await companyForm
     .getByRole("button", { name: "Simpan verifikasi perusahaan" })
@@ -144,8 +142,14 @@ test("registration, verified company, draft, payment review, publication, applic
   await page.getByRole("link", { name: "Pratinjau lowongan" }).click();
   await expect(page.getByText("Pratinjau privat")).toBeVisible();
   await page.goto(`/dashboard/lowongan/${job.id}`);
+  await expect(page.getByText(testRefundPolicy, { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Lanjut ke pembayaran" }).click();
   await expect(page).toHaveURL(/\/dashboard\/order\//);
+  await expect(page.getByText(testRefundPolicy, { exact: true })).toBeVisible();
+  expect(
+    (await db.order.findUniqueOrThrow({ where: { jobId: job.id } }))
+      .refundPolicySnapshot,
+  ).toBe(testRefundPolicy);
   expect(
     (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze())
       .violations,
@@ -169,11 +173,9 @@ test("registration, verified company, draft, payment review, publication, applic
   ).toBe(404);
 
   await admin.goto("/admin/pembayaran");
-  const paymentCard = admin
-    .locator("article")
-    .filter({
-      has: admin.getByRole("heading", { name: job.title, exact: true }),
-    });
+  const paymentCard = admin.locator("article").filter({
+    has: admin.getByRole("heading", { name: job.title, exact: true }),
+  });
   await paymentCard.getByRole("button", { name: "Simpan verifikasi" }).click();
   await expect(paymentCard.getByText("PAID", { exact: false })).toBeVisible();
   await admin.goto(`/admin/lowongan/${job.id}`);
@@ -296,11 +298,9 @@ test("registration, verified company, draft, payment review, publication, applic
   ).toBe(410);
 
   await admin.goto("/admin/akun");
-  const accountForm = admin
-    .locator("form")
-    .filter({
-      has: admin.getByRole("heading", { name: "Made Journey", exact: true }),
-    });
+  const accountForm = admin.locator("form").filter({
+    has: admin.getByRole("heading", { name: "Made Journey", exact: true }),
+  });
   await accountForm.getByLabel("Tangguhkan akun").check();
   await accountForm
     .getByRole("button", { name: "Perbarui status akun" })

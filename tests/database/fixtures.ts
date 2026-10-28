@@ -1,9 +1,12 @@
 import type { PrismaClient } from "@prisma/client";
 import { seedDatabase } from "../../prisma/seed-store";
 import { saveCompany, saveJob, verifyCompany } from "../../lib/marketplace";
-import { hashPassword } from "../../lib/security";
+import { hashPassword, tokenHash } from "../../lib/security";
 
 export const testPassword = "A-private-test-password-123!";
+export const testRefundPolicy =
+  "TEST ONLY: synthetic refund-policy text for automated checks, not approved commercial terms.";
+export const testRefundPolicyHash = tokenHash(testRefundPolicy);
 export const jobValues = {
   title: "Barista Berpengalaman",
   summary: "Bergabung dengan tim kopi yang ramah di Bali.",
@@ -81,6 +84,7 @@ export async function actors(prisma: PrismaClient) {
     data: {
       id: "default",
       checkoutEnabled: true,
+      refundPolicy: testRefundPolicy,
       manualPaymentInstructions: "Transfer ke rekening TEST ONLY",
       contactEmail: "support@example.com",
     },

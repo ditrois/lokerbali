@@ -34,6 +34,24 @@ Creator Inbox drafts are awaiting action, not proof of successful publication.
 A photo-based implementation is a candidate; its format and request behavior need
 provider acceptance before being promised in the paid package.
 
+## TikTok implementation and test gaps
+
+| Area | Work still required before activation |
+| --- | --- |
+| Creator capabilities | Fetch the real account's creator info and validate its allowed privacy, interaction, commercial-content and posting-capacity values |
+| Preview and consent | Provide an operator preview and explicit consent tied to the actual account/content revision; invalidate approval when either changes |
+| Request and media | Add TikTok-specific request fields and select/test photo or video handling. The current generic image interface cannot carry those settings |
+| Delivery interpretation | Preserve draft metadata. TikTok Inbox upload can return `published` with `isDraft: true` while nothing is public; the generic parser currently drops that metadata |
+| Reconciliation | Distinguish drafts, queued/moderated posts and direct publication; accept the eventual URL-resolution event without creating another post |
+| Acceptance coverage | Test invalid privacy/missing consent, changed revisions, media rejection, delayed results, drafts, duplicate webhooks and retries; then run an authorized live test on the real account |
+
+See the provider's [TikTok post contract](https://docs.zernio.com/platforms/tiktok/posts)
+and [platform fields](https://docs.zernio.com/platforms/tiktok/fields).
+The current regression tests verify that both admin activation and generic image
+sending reject TikTok before making a provider request. They do not claim TikTok
+publishing works. Threads caption handling now respects its 500-character limit
+and retains the application link; live account acceptance is still outstanding.
+
 ## Account setup sequence
 
 1. Choose a preferred common handle. Availability and ownership are unverified;

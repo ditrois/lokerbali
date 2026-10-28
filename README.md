@@ -20,6 +20,9 @@ manual payments, and durable distribution to official LokerBali social channels.
   reports/takedown, accounts, retention holds, delivery queues, and searchable audit.
 - Price, duration, name, benefit, and promotion snapshots on orders. Publishing
   requires a paid order and approval of the current content revision.
+- Refund terms must be configured and displayed before checkout; new orders
+  retain that policy text. Missing terms keep checkout blocked, and changing the
+  policy does not rewrite existing orders.
 - Deterministic square/story assets, Cloudinary public/private media storage, and
   a Zernio adapter with per-channel status, stable idempotency keys, safe retries,
   lease recovery, and operator reconciliation of unknown outcomes.

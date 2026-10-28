@@ -1,7 +1,12 @@
 import type { PrismaClient } from "@prisma/client";
-import { actors, jobValues, testPassword } from "../tests/database/fixtures";
+import {
+  actors,
+  jobValues,
+  testPassword,
+  testRefundPolicy,
+} from "../tests/database/fixtures";
 import { jobs as catalogue } from "../lib/jobs";
-export { testPassword };
+export { testPassword, testRefundPolicy };
 export async function seedBrowserData(prisma: PrismaClient) {
   if (process.env.APP_ENV !== "test")
     throw new Error(

@@ -15,6 +15,7 @@ export async function updateSettings(
     .object({
       checkoutEnabled: z.boolean(),
       manualPaymentInstructions: z.string().trim().max(3000),
+      refundPolicy: z.string().trim().max(10_000).default(""),
       contactEmail: z.union([z.literal(""), z.email()]),
       requireCompanyVerification: z.boolean(),
       requireSalary: z.boolean(),
@@ -26,6 +27,10 @@ export async function updateSettings(
       ]),
     })
     .parse(input);
+  if (data.checkoutEnabled && !data.refundPolicy)
+    throw new DomainError(
+      "Lengkapi ketentuan pengembalian dana sebelum membuka checkout.",
+    );
   if (
     data.checkoutEnabled &&
     (!data.contactEmail ||

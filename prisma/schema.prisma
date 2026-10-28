@@ -196,6 +196,7 @@ model Order {
   priceSnapshot         Int
   planNameSnapshot      String          @default("")
   benefitsSnapshot      String[]        @default([])
+  refundPolicySnapshot  String          @default("")
   durationDaysSnapshot  Int
   payments              Payment[]
   createdAt             DateTime        @default(now())
@@ -441,6 +442,7 @@ model SiteSettings {
   id                         String   @id @default("default")
   checkoutEnabled            Boolean  @default(false)
   manualPaymentInstructions  String   @default("")
+  refundPolicy               String   @default("")
   contactEmail               String   @default("")
   requireCompanyVerification Boolean  @default(true)
   requireSalary              Boolean  @default(false)

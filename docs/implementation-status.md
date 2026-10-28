@@ -13,7 +13,7 @@ production deployment or a live provider test complete.
 | #8 Job workflow | Private draft create/edit/preview/delete, revision guards, submit/review/reject/revise, paid/current-revision publish gates and schedules | Operational smoke test on staging |
 | #9 Marketplace/SEO | PostgreSQL search/filters/pagination, public company pages, sitemap/canonical/OG, active-only JobPosting, private drafts and SEO-safe expired pages | Verify the real domain/URLs after deployment |
 | #10 Applications | Internal form/private CV/consent/notifications/candidate status; guarded WhatsApp/email/HTTPS redirects | Designated candidate/employer live smoke test |
-| #11 Monetization | Admin-editable single-post plans, approved inactive Standard seed, durable package snapshots, private evidence, approve/reject/re-upload, expired invoice recovery and publish gates | Refund terms and transfer/QRIS instructions; real payment verification smoke test; bundle rules and a credit/redemption implementation if included at launch; keep checkout closed |
+| #11 Monetization | Admin-editable single-post plans, approved inactive Standard seed, durable package and displayed-refund-policy snapshots, missing-policy checkout guard, private evidence, approve/reject/re-upload, expired invoice recovery and publish gates | Refund decisions/text and transfer/QRIS instructions; real payment verification smoke test; bundle rules and a credit/redemption implementation if included at launch; keep checkout closed |
 | #12 Admin operations | Company/account/catalogue/plan/channel controls, moderation/payment/report queues, takedown/suspension, audit search, delivery monitoring/reconciliation, legal holds | Bootstrap and activate real admins; confirm operational owners |
 | #13 Social assets/media | Deterministic 1080px square and 1080x1920 story rendering, version reuse, alt/CTA metadata, Cloudinary public/private storage adapter | Real Cloudinary upload/private-download/cleanup test |
 | #14 Zernio | Connected-account verification, image-platform allowlist, per-channel create/get/retry, signed webhook dedup and reconciliation | No official accounts exist yet; intended Instagram/TikTok/X/Threads targets need account creation and access, TikTok-specific implementation, X cost approval, and authorized publication tests |
@@ -30,7 +30,7 @@ production deployment or a live provider test complete.
 
 ## Verification boundaries
 
-The automated suite contains 49 unit tests, 47 PostgreSQL integration tests, and
+The automated suite contains 51 unit tests, 51 PostgreSQL integration tests, and
 five browser scenarios. Browser scenarios include the complete employer journey,
 application methods, expiry, consent withdrawal, private-file isolation, suspension,
 and accessibility at desktop/mobile widths. Fixtures use only disposable schemas
@@ -43,6 +43,14 @@ database-backed HTTP, native social-image rendering, and worker smoke checks as 
 non-root user with development tools removed. An isolated PostgreSQL dump/restore
 preserved representative counts (3 users, 7 jobs, 6 orders, 6 payments, 9 regions)
 and had no pending migrations. These are local checks, not production acceptance.
+
+The refund-policy follow-through was verified with 107 passing tests (51 unit,
+51 PostgreSQL, five browser scenarios), including displayed-policy version checks
+and immutable order terms. A fresh pruned Docker runtime seeded Standard at
+Rp100,000/30 days inactive, exposed no active commercial plan, and kept checkout
+closed with zero channels. A disposable upgrade from the prior schema changed
+the legacy checkout flag from enabled to closed and left historical policy
+snapshots blank; representative row counts and restored migration state matched.
 
 Funnel totals are aggregate event counts, not unique-user cohorts or a claim of
 person-level conversion attribution. Unsupported image/video formats cannot be

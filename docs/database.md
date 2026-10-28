@@ -86,6 +86,14 @@ The JSON object accepts only `plans` and `channels` (both optional arrays):
 Changing seed configuration does not reconfigure existing rows. Confirm approval
 before initially seeding active plans/channels in any shared environment.
 
+The refund-policy migration adds a blank `SiteSettings.refundPolicy` and blank
+historical `Order.refundPolicySnapshot` values. It closes existing checkout
+settings rather than inventing terms. Blank policy text blocks enabling checkout
+and creating orders on the server. Approved text belongs in admin settings;
+it is not supplied by either seed example or the approved inactive Standard seed.
+New orders snapshot the version displayed at checkout, while old snapshots remain
+unchanged. Recording a future policy does not by itself enable checkout.
+
 ### Bootstrap admin
 
 For a new account:

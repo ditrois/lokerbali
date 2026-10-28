@@ -15,7 +15,7 @@ not a replacement project plan or approval of commercial settings.
 | Numeric price example | `prisma/seed.example.json` remains a development fixture. The matching approved Standard values are separately recorded in `prisma/seed.standard.json`, inactive | The user's explicit decision approves Standard's price/duration; it does not approve selling the example plan or opening checkout |
 | Manual payment | #2/#11 specify bank transfer/QRIS, evidence upload, and admin approval for MVP | Approved bank/account holder/account number or merchant QRIS/instructions, contact, payment reviewer, and review expectations |
 | Gateway | #21 places gateway adoption after manual MVP; PR #34 implements Midtrans as a candidate adapter | Gateway selection can wait for a manual-payment launch. If adopting Midtrans, approve that choice and provide sandbox access before activation |
-| Refunds | No eligibility rules, amounts, deadlines, or approved refund text were found; #21 requests refund/cancel status mapping | Rules for rejected/unpublished jobs, cancellations, and social-delivery failures; full/partial amounts, fees, request window, responsible operator, and payment-return process |
+| Refunds | The user deferred the policy. Its configuration starts blank, which blocks enabling checkout and new orders; policy text is preserved on each new order | Decide the eligibility, amount/fees, timing, method, and operator questions below before filling the policy or opening checkout |
 | Domain and brand | #4 leaves both open; current LokerBali identity is retained | Approved production origin, ownership/DNS access, and whether the current name/visual identity may launch |
 | Application method | #2 leaves internal form/WhatsApp/email/external choice open; current configurable default is internal | Confirm the default; employers can still choose a supported method per job |
 | Salary | #4 leaves required display open; current default permits omission | Confirm whether a salary range must be supplied |
@@ -35,6 +35,26 @@ Standard. They deferred the refund policy and explicitly requested that checkout
 remain closed. See the [approved terms and sourced comparison](standard-package.md).
 The [official social launch plan](social-launch.md) records the intended platforms,
 current implementation limits, account setup sequence, and draft profile copy.
+
+## Refund decisions still deferred
+
+No rules below have been selected, and none is prefilled as a default:
+
+| Situation or detail | Exact decision still needed |
+| --- | --- |
+| Paid job rejected before any publication | Offer revision first, return the payment, or another approved resolution; specify eligibility and the refundable amount |
+| Employer cancellation | Eligibility before scheduled publication and after website/social publication; any partial or prorated amount |
+| Website published but a social channel fails | Retry/service remedy, credit, partial refund, or other resolution; define when delivery counts as complete |
+| Takedown for prohibited or misleading content | Whether/how the approved policy treats an employer's violation differently from a platform delivery failure |
+| Amount and fees | Full/partial amount, any deductions, and handling of duplicate payments or overpayments |
+| Timing and responsibility | Request deadline, processing time, approving operator/contact, and destination/method for returning money |
+
+The implementation supplies only a blank policy field and a checkout guard, not
+the answers. The policy shown before checkout is version-checked and copied onto
+the order; subsequent edits do not rewrite that order. Historical orders without
+recorded terms remain blank and are identified as such. Refund-state mapping is
+not a refund-issuance feature. The user's instruction to leave checkout closed
+continues to apply even after a future policy text is recorded.
 
 ## Follow-through that depends on those decisions
 

@@ -130,10 +130,12 @@ export function zernioProvider(
     async create(input) {
       if (!(imagePlatforms as readonly string[]).includes(input.platform))
         throw new SocialProviderError("UNSUPPORTED_IMAGE_PLATFORM");
-      const limit =
-        input.platform === "twitter" || input.platform === "bluesky"
-          ? 280
-          : 2000;
+      const limits: Record<string, number> = {
+        twitter: 280,
+        bluesky: 280,
+        threads: 500,
+      };
+      const limit = limits[input.platform] ?? 2000;
       const link = input.content.match(/https:\/\/\S+/)?.[0] ?? "";
       const content =
         input.content.length <= limit

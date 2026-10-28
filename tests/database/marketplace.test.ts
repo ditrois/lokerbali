@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { testDatabase } from "./harness";
-import { actors, candidateValues, jobValues } from "./fixtures";
+import {
+  actors,
+  candidateValues,
+  jobValues,
+  testRefundPolicyHash,
+} from "./fixtures";
 import {
   checkout,
   publishJob,
@@ -22,7 +27,13 @@ import {
 const { prisma } = testDatabase();
 async function paid() {
   const a = await actors(prisma);
-  const order = await checkout(prisma, a.employer.id, a.job.id, a.plan.id);
+  const order = await checkout(
+    prisma,
+    a.employer.id,
+    a.job.id,
+    a.plan.id,
+    testRefundPolicyHash,
+  );
   const asset = await prisma.storedAsset.create({
     data: {
       ownerId: a.employer.id,
@@ -53,7 +64,7 @@ describe("employer-to-publication workflow", () => {
       saveJob(prisma, a.other.id, jobValues, a.job.id, 0),
     ).rejects.toThrow();
     await expect(
-      checkout(prisma, a.other.id, a.job.id, a.plan.id),
+      checkout(prisma, a.other.id, a.job.id, a.plan.id, testRefundPolicyHash),
     ).rejects.toThrow();
     await expect(
       reviewJob(prisma, a.employer.id, a.job.id, "APPROVE", "", 0),
@@ -67,13 +78,25 @@ describe("employer-to-publication workflow", () => {
     await expect(publishJob(prisma, a.admin.id, a.job.id)).rejects.toThrow(
       "pembayaran",
     );
-    const order = await checkout(prisma, a.employer.id, a.job.id, a.plan.id);
+    const order = await checkout(
+      prisma,
+      a.employer.id,
+      a.job.id,
+      a.plan.id,
+      testRefundPolicyHash,
+    );
     await prisma.postingPlan.update({
       where: { id: a.plan.id },
       data: { price: 999999, durationDays: 1 },
     });
     expect(
-      await checkout(prisma, a.employer.id, a.job.id, a.plan.id),
+      await checkout(
+        prisma,
+        a.employer.id,
+        a.job.id,
+        a.plan.id,
+        testRefundPolicyHash,
+      ),
     ).toMatchObject({
       id: order.id,
       priceSnapshot: 100000,

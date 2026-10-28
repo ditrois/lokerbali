@@ -49,6 +49,13 @@ export default async function OrderPage({
         <p className="mt-3 text-sm">
           Harga dan durasi ini tetap mengikuti order saat dibuat.
         </p>
+        <h3 className="mt-5 font-bold">
+          Ketentuan pengembalian dana pada order
+        </h3>
+        <p className="prose-block mt-2 text-sm">
+          {order.refundPolicySnapshot ||
+            "Ketentuan belum tercatat pada order lama ini. Hubungi tim LokerBali untuk penjelasan."}
+        </p>
       </section>
       {order.status === "PENDING" && (
         <div className="my-8 space-y-6">

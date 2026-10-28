@@ -42,7 +42,9 @@ MVP path and requires approved transfer/QRIS instructions.
    the production variables. This checks presence/format only, not live access.
 8. Use `/akun/lupa` to activate the seeded admin through its mailbox. Verify the
    reset and login flow, then configure the contact email, commercial plans,
-   payment instructions, business policies, and channels in `/admin`.
+   payment instructions, approved refund text, business policies, and channels in
+   `/admin`. Refund text starts blank and blocks checkout. Keep checkout closed
+   until the user's remaining release decisions have been completed.
 9. Enable checkout only after an operator has reviewed those values and completed
    the live smoke checks below. A database-connected `/api/health` alone is not a
    launch-readiness signal.
@@ -101,7 +103,10 @@ test social accounts. Local tests inject providers and never send live messages.
    create/preview a draft, and confirm it is absent from search/sitemap/direct URLs.
 3. Checkout an approved plan, upload a private payment proof, reject/re-upload it,
    and approve the correct proof. Verify the old price/duration snapshot survives
-   a plan edit. Check proof access as owner, admin, unrelated employer, and anonymous.
+   a plan edit. Confirm the refund text is shown before checkout and saved on the
+   order; an outdated policy version requires refreshing the checkout page.
+   Later policy edits must not overwrite old orders. Check proof access as owner,
+   admin, unrelated employer, and anonymous.
 4. Request a content revision, resubmit, approve, and publish. Verify one queue task
    per publication version; re-clicking publish must not extend the paid term.
 5. In `/admin/kanal`, enter the actual account ID/platform and save. The adapter
@@ -176,8 +181,11 @@ restore can resurrect unsent-looking rows whose external messages already exist;
 never replay them without reconciling provider IDs and dedup-window limits.
 
 For application rollback, pause the worker, deploy the previous healthy image,
-verify schema compatibility, and run smoke checks. These migrations are additive
-and preserve the original initial migration. Do not reset/drop a production
+verify schema compatibility, and run smoke checks. These migrations preserve the
+original initial migration. The refund-policy migration adds blank policy/snapshot
+fields and closes legacy checkout settings; it never assigns invented terms to
+old orders. Keep checkout closed when rolling back to code that predates the
+policy guard. Do not reset/drop a production
 database or attempt destructive down-migrations to roll back application code.
 For data rollback, restore to a new database and reconcile external side effects
 before switching connections. Document the incident and affected publication/order

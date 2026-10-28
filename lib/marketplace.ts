@@ -11,6 +11,7 @@ import {
   requireActor,
   slugify,
   transaction,
+  tokenHash,
 } from "./security";
 import {
   candidateInput,
@@ -24,6 +25,7 @@ type Tx = Prisma.TransactionClient;
 const settingsDefault = {
   checkoutEnabled: false,
   manualPaymentInstructions: "",
+  refundPolicy: "",
   contactEmail: "",
   requireCompanyVerification: true,
   requireSalary: false,
@@ -210,6 +212,7 @@ export async function checkout(
   actorId: string,
   jobId: string,
   planId: string,
+  refundPolicySeenHash: string,
 ) {
   await rateLimit(prisma, "checkout", actorId, 10);
   return transaction(prisma, async (tx) => {
@@ -220,9 +223,15 @@ export async function checkout(
     const settings = await siteSettings(tx);
     if (
       !settings.checkoutEnabled ||
+      !settings.refundPolicy.trim() ||
       (!settings.manualPaymentInstructions && !process.env.MIDTRANS_SERVER_KEY)
     )
       throw new DomainError("Pembayaran belum dibuka. Hubungi tim LokerBali.");
+    const refundPolicy = settings.refundPolicy.trim();
+    if (refundPolicySeenHash !== tokenHash(refundPolicy))
+      throw new DomainError(
+        "Ketentuan pengembalian dana berubah. Muat ulang halaman sebelum melanjutkan.",
+      );
     if (
       settings.requireCompanyVerification &&
       !job.employer.company?.verifiedAt
@@ -240,6 +249,7 @@ export async function checkout(
         priceSnapshot: plan.price,
         planNameSnapshot: plan.name,
         benefitsSnapshot: plan.benefits,
+        refundPolicySnapshot: refundPolicy,
         durationDaysSnapshot: plan.durationDays,
         featuredSnapshot: plan.featured,
         urgentSnapshot: plan.urgent,

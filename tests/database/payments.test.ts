@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { testDatabase } from "./harness";
-import { actors } from "./fixtures";
+import { actors, testRefundPolicyHash } from "./fixtures";
 import { checkout, publishJob, reviewJob } from "../../lib/marketplace";
 import {
   createGatewayInvoice,
@@ -14,7 +14,13 @@ import type {
 const { prisma } = testDatabase();
 async function fixture() {
   const a = await actors(prisma);
-  const order = await checkout(prisma, a.employer.id, a.job.id, a.plan.id);
+  const order = await checkout(
+    prisma,
+    a.employer.id,
+    a.job.id,
+    a.plan.id,
+    testRefundPolicyHash,
+  );
   await prisma.order.update({
     where: { id: order.id },
     data: { gatewayOrderId: `lb-${order.id}` },
@@ -87,7 +93,13 @@ describe("payment gateway reconciliation", () => {
   });
   it("reserves one gateway invoice across concurrent requests and locks ambiguous creates", async () => {
     const a = await actors(prisma);
-    const order = await checkout(prisma, a.employer.id, a.job.id, a.plan.id);
+    const order = await checkout(
+      prisma,
+      a.employer.id,
+      a.job.id,
+      a.plan.id,
+      testRefundPolicyHash,
+    );
     const gateway: PaymentGateway = {
       create: vi.fn(async () => ({
         token: "test-token",

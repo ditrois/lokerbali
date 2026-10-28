@@ -12,6 +12,12 @@ Reviewed 28 October 2026 (WITA). This supports the existing pricing decision in
   social channels, without Featured or Urgent placement.
 - Refund policy will be chosen later. **Keep checkout closed.**
 
+The policy field defaults to blank. Both enabling checkout and creating a new
+order are blocked while it is blank; the approved price alone does not open sales.
+New orders retain the policy version displayed before checkout. The refund-policy
+migration closes legacy checkout settings and leaves old order terms unfilled
+rather than inventing them.
+
 The user selected these price/duration and inclusion terms on 28 October 2026
 (WITA), after reviewing the comparison below. This approval does not activate
 sales, choose official channel accounts, or approve a refund policy.

@@ -973,6 +973,17 @@ export default async function AdminPage({
           <option value="EMAIL">Email</option>
           <option value="EXTERNAL">Website eksternal</option>
         </Select>
+        <Textarea
+          label="Ketentuan pengembalian dana yang disetujui"
+          name="refundPolicy"
+          defaultValue={settings.refundPolicy}
+          maxLength={10_000}
+          aria-describedby="refund-policy-help"
+        />
+        <p id="refund-policy-help" className="text-sm">
+          Biarkan kosong selama kebijakan belum diputuskan. Checkout memerlukan
+          ketentuan ini; perubahan hanya berlaku untuk order baru.
+        </p>
         <Check
           label="Perusahaan wajib diverifikasi sebelum checkout dan publikasi"
           name="requireCompanyVerification"
@@ -989,8 +1000,9 @@ export default async function AdminPage({
           defaultChecked={settings.checkoutEnabled}
         />
         <p className="text-sm">
-          Aktifkan checkout setelah harga paket, kontak, serta instruksi
-          pembayaran atau gateway telah dikonfigurasi dan disetujui.
+          Aktifkan checkout setelah harga paket, ketentuan pengembalian dana,
+          kontak, serta instruksi pembayaran atau gateway telah dikonfigurasi
+          dan disetujui.
         </p>
       </ActionForm>
     );

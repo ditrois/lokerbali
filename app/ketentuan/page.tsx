@@ -46,8 +46,9 @@ export default function TermsPage() {
         <p>
           Harga, durasi, dan benefit mengikuti snapshot order saat checkout.
           Publikasi hanya terjadi setelah pembayaran valid dan moderasi
-          disetujui. Aturan refund dan gateway akan ditampilkan sebelum
-          pembayaran saat fitur tersebut tersedia.
+          disetujui. Ketentuan pengembalian dana ditampilkan sebelum checkout
+          dan disimpan pada order. Checkout dibuka setelah ketentuan tersebut
+          ditetapkan.
         </p>
       </LegalSection>
       <LegalSection title="Distribusi sosial">

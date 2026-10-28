@@ -134,6 +134,40 @@ describe("provider contracts", () => {
     expect(post.status).toBe("scheduled");
     expect(post.results).toHaveLength(0);
   });
+  it("keeps Threads captions within 500 characters while preserving the application URL", async () => {
+    const fetcher = vi.fn<typeof fetch>(async () =>
+      Response.json({ post: { _id: "threads-post", status: "scheduled" } }),
+    );
+    const url = "https://example.com/lowongan/barista-bali";
+    await zernioProvider({ apiKey: "fake-test-key", fetcher }).create({
+      accountId: "test-only-threads",
+      platform: "threads",
+      content: `Lowongan ${"Bali ".repeat(200)}\n${url}`,
+      imageUrl: "https://example.com/social.png",
+      altText: "Lowongan Barista Bali",
+      idempotencyKey: "test:threads:once",
+    });
+    const body = JSON.parse(String(fetcher.mock.calls[0][1]?.body)) as {
+      content: string;
+    };
+    expect(body.content.length).toBeLessThanOrEqual(500);
+    expect(body.content).toContain("…");
+    expect(body.content.endsWith(url)).toBe(true);
+  });
+  it("does not send TikTok through the generic image adapter without its required controls", async () => {
+    const fetcher = vi.fn(async () => Response.json({}));
+    await expect(
+      zernioProvider({ apiKey: "fake-test-key", fetcher }).create({
+        accountId: "test-only-tiktok",
+        platform: "tiktok",
+        content: "Test-only vacancy",
+        imageUrl: "https://example.com/social.png",
+        altText: "Test-only vacancy",
+        idempotencyKey: "test:tiktok:once",
+      }),
+    ).rejects.toThrow("UNSUPPORTED_IMAGE_PLATFORM");
+    expect(fetcher).not.toHaveBeenCalled();
+  });
   it("redacts provider bodies and credentials on failures", async () => {
     const provider = zernioProvider({
       apiKey: "private-api-key",

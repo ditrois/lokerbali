@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { siteSettings } from "@/lib/marketplace";
+import { tokenHash } from "@/lib/security";
 import { JobForm } from "@/components/job-form";
 import { ActionForm } from "@/components/action-form";
 import { Check, Select } from "@/components/fields";
@@ -85,11 +86,18 @@ export default async function EditJobPage({
           {!job.order && (
             <div className="panel">
               <h2 className="mb-4 text-xl font-bold">Pilih paket</h2>
-              {settings.checkoutEnabled && plans.length ? (
+              {settings.checkoutEnabled &&
+              settings.refundPolicy.trim() &&
+              plans.length ? (
                 <ActionForm
                   action={checkoutAction.bind(null, id)}
                   label="Lanjut ke pembayaran"
                 >
+                  <input
+                    type="hidden"
+                    name="refundPolicySeenHash"
+                    value={tokenHash(settings.refundPolicy.trim())}
+                  />
                   <Select label="Paket posting" name="planId">
                     {plans.map((p) => (
                       <option value={p.id} key={p.id}>
@@ -98,6 +106,15 @@ export default async function EditJobPage({
                       </option>
                     ))}
                   </Select>
+                  <section aria-label="Ketentuan pengembalian dana">
+                    <h3 className="font-bold">Ketentuan pengembalian dana</h3>
+                    <p className="prose-block mt-2 text-sm">
+                      {settings.refundPolicy}
+                    </p>
+                    <p className="mt-2 text-sm">
+                      Ketentuan yang ditampilkan akan disimpan pada order Anda.
+                    </p>
+                  </section>
                 </ActionForm>
               ) : (
                 <p>

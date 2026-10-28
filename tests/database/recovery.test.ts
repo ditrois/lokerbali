@@ -3,7 +3,7 @@ import { testDatabase } from "./harness";
 import sharp from "sharp";
 import { storeAsset, type MediaStorage } from "../../lib/assets";
 import { cleanupTemporaryAssets } from "../../lib/operations";
-import { actors, candidateValues } from "./fixtures";
+import { actors, candidateValues, testRefundPolicyHash } from "./fixtures";
 import {
   checkout,
   deleteDraft,
@@ -25,7 +25,13 @@ const { prisma } = testDatabase();
 it("deletes only an owner's unpaid draft and preserves paid job/order history", async () => {
   const a = await actors(prisma);
   await expect(deleteDraft(prisma, a.other.id, a.job.id)).rejects.toThrow();
-  const order = await checkout(prisma, a.employer.id, a.job.id, a.plan.id);
+  const order = await checkout(
+    prisma,
+    a.employer.id,
+    a.job.id,
+    a.plan.id,
+    testRefundPolicyHash,
+  );
   await expect(deleteDraft(prisma, a.employer.id, a.job.id)).rejects.toThrow(
     "Hanya draft",
   );
@@ -51,7 +57,13 @@ it("deletes only an owner's unpaid draft and preserves paid job/order history", 
 
 it("lets admin reopen an expired unpaid manual invoice without rewriting its package snapshot", async () => {
   const a = await actors(prisma);
-  const order = await checkout(prisma, a.employer.id, a.job.id, a.plan.id);
+  const order = await checkout(
+    prisma,
+    a.employer.id,
+    a.job.id,
+    a.plan.id,
+    testRefundPolicyHash,
+  );
   await prisma.order.update({
     where: { id: order.id },
     data: { status: "EXPIRED" },

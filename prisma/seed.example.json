@@ -1,0 +1,14 @@
+{
+  "plans": [
+    {
+      "name": "Development example — not approved for sale",
+      "price": 100000,
+      "durationDays": 30,
+      "active": false
+    }
+  ],
+  "channels": [
+    { "key": "instagram", "name": "Instagram (unverified)", "active": false },
+    { "key": "facebook", "name": "Facebook (unverified)", "active": false }
+  ]
+}

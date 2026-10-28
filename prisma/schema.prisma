@@ -76,6 +76,19 @@ model EmployerProfile {
   orders      Order[]
 }
 
+model BaliRegion {
+  id   String @id @default(cuid())
+  slug String @unique
+  name String @unique
+}
+
+model JobCategory {
+  id     String  @id @default(cuid())
+  slug   String  @unique
+  name   String  @unique
+  active Boolean @default(true)
+}
+
 model Job {
   id                 String             @id @default(cuid())
   employerId         String

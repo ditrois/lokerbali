@@ -1,0 +1,12 @@
+.git
+.env*
+!.env.example
+node_modules
+.next
+.lighthouseci
+test-results
+playwright-report
+artifacts
+*.log
+*.dump
+prisma/seed.local.json

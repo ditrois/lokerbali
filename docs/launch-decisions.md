@@ -11,8 +11,8 @@ not a replacement project plan or approval of commercial settings.
 
 | Topic | Documented position | What the owner must supply or decide |
 | --- | --- | --- |
-| Packages | #2/#4 name Standard, Featured, Urgent, and bundle/credit packages; commercial amounts and durations are explicitly TBD | For each launch package: name, IDR price, days active, benefits, featured/urgent flags, and whether it is included at launch |
-| Numeric price example | `prisma/seed.example.json` contains an **inactive Rp100,000 / 30-day development fixture**, labelled not approved for sale | Do not treat this fixture as a proposed or approved commercial price; no commercial price proposal was found in the reviewed sources |
+| Packages | Standard is approved at Rp100,000 per posting for 30 days, with website and verified official social distribution, without Featured/Urgent placement; other packages remain TBD | Decide any additional launch packages; complete the activation requirements below for Standard |
+| Numeric price example | `prisma/seed.example.json` remains a development fixture. The matching approved Standard values are separately recorded in `prisma/seed.standard.json`, inactive | The user's explicit decision approves Standard's price/duration; it does not approve selling the example plan or opening checkout |
 | Manual payment | #2/#11 specify bank transfer/QRIS, evidence upload, and admin approval for MVP | Approved bank/account holder/account number or merchant QRIS/instructions, contact, payment reviewer, and review expectations |
 | Gateway | #21 places gateway adoption after manual MVP; PR #34 implements Midtrans as a candidate adapter | Gateway selection can wait for a manual-payment launch. If adopting Midtrans, approve that choice and provide sandbox access before activation |
 | Refunds | No eligibility rules, amounts, deadlines, or approved refund text were found; #21 requests refund/cancel status mapping | Rules for rejected/unpublished jobs, cancellations, and social-delivery failures; full/partial amounts, fees, request window, responsible operator, and payment-return process |
@@ -23,16 +23,16 @@ not a replacement project plan or approval of commercial settings.
 | Social distribution | Official LokerBali accounts only; final accounts depend on Zernio permissions. Instagram/Facebook in the seed example are inactive and unverified | Select actual official accounts/platforms, identify their Zernio account IDs, and approve a designated test target |
 | Operations and privacy | No live admin, support, privacy, payment reviewer, or alert recipient is configured | Bootstrap admin email, support/privacy contact, payment/moderation owner, and alert destination |
 
-No approved commercial settings have been applied. Checkout defaults to disabled,
-and the default seed creates no packages or live channels.
+Approved Standard terms are recorded in the repository with an inactive explicit
+seed configuration. No live settings have been applied. Checkout defaults to
+disabled, and the default seed creates no packages or live channels.
 
 ## Standard package discussion
 
-On 28 October 2026, the user selected a website listing plus verified official
-social channels for Standard, without Featured/Urgent placement. They deferred
-the refund policy and explicitly requested that checkout remain closed. Price
-and duration are still pending competitor research and a user choice; see the
-[sourced comparison and proposed Standard package](standard-package.md).
+On 28 October 2026, the user selected **Rp100,000 for 30 days**, a website listing
+plus verified official social channels, and no Featured/Urgent placement for
+Standard. They deferred the refund policy and explicitly requested that checkout
+remain closed. See the [approved terms and sourced comparison](standard-package.md).
 
 ## Follow-through that depends on those decisions
 

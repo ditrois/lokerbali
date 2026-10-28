@@ -6,14 +6,14 @@ production deployment or a live provider test complete.
 
 | Work item | Repository implementation | Remaining release work |
 | --- | --- | --- |
-| #4 Product decisions | Existing branding retained; editable plans, benefits, pricing/duration, verification/salary policy, contact and payment settings | Approved domain, commercial prices/durations/benefits/refund rules, initial channels, and gateway choice |
+| #4 Product decisions | Standard approved at Rp100,000/30 days with website and verified official social distribution; inactive explicit seed prepared; existing branding retained | Approved domain, refund rules, salary/verification policies, actual social accounts, and any additional package decisions; gateway choice optional for manual MVP |
 | #5 Database | Versioned migrations, nine Bali regions, twelve categories, explicit plan/channel configuration, safe bootstrap admin, repeat-safe/concurrent seed tests | Apply to the actual Railway database and supply approved configuration |
 | #6 Accounts | Auth.js credentials, verified registration, single-use reset/activation, scrypt, roles, suspension and session revocation | Verify the real Resend sending domain/mailbox flow |
 | #7 Company profiles | Ownership checks, logo/contact/address/profile editing, public company pages, audited admin verification | Review real company records and verification policy |
 | #8 Job workflow | Private draft create/edit/preview/delete, revision guards, submit/review/reject/revise, paid/current-revision publish gates and schedules | Operational smoke test on staging |
 | #9 Marketplace/SEO | PostgreSQL search/filters/pagination, public company pages, sitemap/canonical/OG, active-only JobPosting, private drafts and SEO-safe expired pages | Verify the real domain/URLs after deployment |
 | #10 Applications | Internal form/private CV/consent/notifications/candidate status; guarded WhatsApp/email/HTTPS redirects | Designated candidate/employer live smoke test |
-| #11 Monetization | Admin-editable single-post plans, durable package snapshots, private evidence, approve/reject/re-upload, expired invoice recovery and publish gates | Approved packages and transfer/QRIS instructions; real payment verification smoke test; bundle rules and a credit/redemption implementation if included at launch |
+| #11 Monetization | Admin-editable single-post plans, approved inactive Standard seed, durable package snapshots, private evidence, approve/reject/re-upload, expired invoice recovery and publish gates | Refund terms and transfer/QRIS instructions; real payment verification smoke test; bundle rules and a credit/redemption implementation if included at launch; keep checkout closed |
 | #12 Admin operations | Company/account/catalogue/plan/channel controls, moderation/payment/report queues, takedown/suspension, audit search, delivery monitoring/reconciliation, legal holds | Bootstrap and activate real admins; confirm operational owners |
 | #13 Social assets/media | Deterministic 1080px square and 1080x1920 story rendering, version reuse, alt/CTA metadata, Cloudinary public/private storage adapter | Real Cloudinary upload/private-download/cleanup test |
 | #14 Zernio | Connected-account verification, image-platform allowlist, per-channel create/get/retry, signed webhook dedup and reconciliation | Official accounts/permissions and an approved live/sandbox publication |
@@ -59,8 +59,10 @@ permission, deployment, SSL certificate, backup, or alert has been fabricated.
    block, then a successful CI run. No checks have been bypassed.
 2. An installed/connected Railway integration (or equivalent configured deployment
    credentials), the intended project, and the approved domain/DNS access.
-3. Approved package prices/durations/benefits, refund rules, salary/verification
-   policies, and transfer/QRIS instructions. Gateway selection is optional for a
+3. Refund rules, salary/verification policies, and transfer/QRIS instructions.
+   Standard is approved at Rp100,000/30 days with website and verified official
+   social distribution; checkout stays closed. Additional packages are undecided.
+   Gateway selection is optional for a
    manual-payment launch. Bundle credits and publish-only verification require
    further implementation if selected; they are not configuration-only choices.
 4. Resend, Cloudinary, Zernio and optional payment sandbox credentials, verified

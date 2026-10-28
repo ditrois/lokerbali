@@ -1,0 +1,11 @@
+{
+  "plans": [
+    {
+      "name": "Standard",
+      "price": 100000,
+      "durationDays": 30,
+      "active": false
+    }
+  ],
+  "channels": []
+}

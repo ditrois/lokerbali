@@ -54,9 +54,14 @@ Regions/categories are reference catalogues. The existing `Job.region` and
 
 ### Plans and social channels
 
-Issue [#4](https://github.com/ditrois/lokerbali/issues/4) still owns final prices,
-durations, benefits, and provider-supported social channels. The default seed
-does not decide these. For local development, copy the inactive examples:
+Issue [#4](https://github.com/ditrois/lokerbali/issues/4) owns product decisions.
+[Standard is now approved](standard-package.md) at Rp100,000 for 30 days with a
+website listing and verified official social distribution. Its explicit
+`prisma/seed.standard.json` keeps the plan inactive and seeds no channels. Use it
+only through an operator-selected `LOKERBALI_SEED_CONFIG` path; the default seed
+does not load it. Finish its description/benefits in admin, and keep checkout
+closed while refund terms remain undecided. Other package and actual account
+choices are still open. For local development, copy the separate inactive examples:
 
 ```bash
 cp prisma/seed.example.json prisma/seed.local.json

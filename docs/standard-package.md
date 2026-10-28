@@ -1,14 +1,32 @@
-# Standard package: research and pending decision
+# Standard package: approved terms and market research
 
 Reviewed 28 October 2026 (WITA). This supports the existing pricing decision in
 [#4](https://github.com/ditrois/lokerbali/issues/4), not a live commercial offer.
 
-## User decisions so far
+## Approved package terms
 
+- Name: **Standard**.
+- Price: **Rp100,000 per posting**.
+- Listing duration: **30 days**, beginning at actual publication.
 - Standard includes one website listing plus distribution to verified official
   social channels, without Featured or Urgent placement.
 - Refund policy will be chosen later. **Keep checkout closed.**
-- Price and duration remain undecided; the user requested competitor research.
+
+The user selected these price/duration and inclusion terms on 28 October 2026
+(WITA), after reviewing the comparison below. This approval does not activate
+sales, choose official channel accounts, or approve a refund policy.
+
+The explicit [Standard seed configuration](../prisma/seed.standard.json) prepares
+the approved name, price, and duration with `active: false` and no channels. The
+default seed does not automatically load it. It inserts missing records only and
+does not change existing plans or checkout settings. Description and benefits
+must be entered in `/admin/paket` before activation because the seed format only
+accepts the basic plan fields. Suggested copy reflecting the approved scope:
+
+- Description: `Satu lowongan tayang selama 30 hari dengan distribusi ke kanal sosial resmi LokerBali yang terverifikasi.`
+- Benefit: `Satu lowongan di website selama 30 hari`.
+- Benefit: `Distribusi ke kanal sosial resmi yang terverifikasi`.
+- Keep Featured and Urgent disabled.
 
 ## Published market benchmarks
 
@@ -40,26 +58,15 @@ Prices, taxes, eligibility, and availability should be reconfirmed before relyin
 on a competitor quote in a purchasing decision. Pricing at `lokerbali.id` could
 not be verified through its public verification screen and is excluded above.
 
-## Recommendation for the user's decision
-
-Propose **Standard at Rp35,000 for 30 days**, starting at actual publication:
-
-- One published website listing.
-- Initial distribution to the verified official channels included at launch.
-- No paid boost, Featured/Urgent placement, or scheduled repeat-post allowance.
-
-This is a suggested introductory price, not a finding that Rp35,000 is optimal
-or profitable. It matches the accessible local starter benchmark and avoids
-assuming a new service can command the established Rp100,000–Rp200,000 offers.
-The lower benchmark already includes several social placements, so our actual
-channel audience and delivered value matter more than a long feature list.
+## Activation still pending
 
 Before paid activation, confirm the included accounts/formats, measure their
 audience, check provider and moderation costs per order, and approve the refund
 terms. Free national alternatives mean a website listing alone is a weak paid
 proposition. No applicant count, reach, or hiring outcome is guaranteed by this
-proposal.
+package. The approved price is a business choice, not a finding of profitability
+or proven customer willingness to pay.
 
-The user has not selected this price or duration. No plan, commercial seed,
-provider account, or checkout setting has been changed. The existing inactive
-Rp100,000/30-day development fixture remains unrelated to this proposal.
+No live database, provider account, or checkout setting has been changed. The
+existing inactive Rp100,000/30-day development fixture remains a separate example;
+the matching approved Standard terms derive from the user's explicit decision.

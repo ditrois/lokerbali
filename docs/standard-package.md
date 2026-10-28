@@ -16,6 +16,11 @@ The user selected these price/duration and inclusion terms on 28 October 2026
 (WITA), after reviewing the comparison below. This approval does not activate
 sales, choose official channel accounts, or approve a refund policy.
 
+The user has no official social accounts yet. Instagram, TikTok, X/Twitter and
+Threads are intended targets, with no accounts connected or verified. TikTok
+still needs implementation. See the [social account launch plan](social-launch.md);
+these intentions are not evidence that all four distribution routes are available.
+
 The explicit [Standard seed configuration](../prisma/seed.standard.json) prepares
 the approved name, price, and duration with `active: false` and no channels. The
 default seed does not automatically load it. It inserts missing records only and

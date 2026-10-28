@@ -20,7 +20,7 @@ not a replacement project plan or approval of commercial settings.
 | Application method | #2 leaves internal form/WhatsApp/email/external choice open; current configurable default is internal | Confirm the default; employers can still choose a supported method per job |
 | Salary | #4 leaves required display open; current default permits omission | Confirm whether a salary range must be supplied |
 | Company verification | #2 asks before checkout versus before publish; current enabled setting checks both | Keep the current before-checkout rule, or specify another stage and verification evidence/reviewer |
-| Social distribution | Official LokerBali accounts only; final accounts depend on Zernio permissions. Instagram/Facebook in the seed example are inactive and unverified | Select actual official accounts/platforms, identify their Zernio account IDs, and approve a designated test target |
+| Social distribution | The user has no official accounts yet; intended targets are Instagram, TikTok, X/Twitter and Threads, with further platforms unspecified. None is connected or verified | Choose a handle, create the official accounts, finish TikTok-specific implementation, confirm X usage costs, connect/verify the actual Zernio accounts, and authorize a designated test target |
 | Operations and privacy | No live admin, support, privacy, payment reviewer, or alert recipient is configured | Bootstrap admin email, support/privacy contact, payment/moderation owner, and alert destination |
 
 Approved Standard terms are recorded in the repository with an inactive explicit
@@ -33,6 +33,8 @@ On 28 October 2026, the user selected **Rp100,000 for 30 days**, a website listi
 plus verified official social channels, and no Featured/Urgent placement for
 Standard. They deferred the refund policy and explicitly requested that checkout
 remain closed. See the [approved terms and sourced comparison](standard-package.md).
+The [official social launch plan](social-launch.md) records the intended platforms,
+current implementation limits, account setup sequence, and draft profile copy.
 
 ## Follow-through that depends on those decisions
 
@@ -51,7 +53,9 @@ remain closed. See the [approved terms and sourced comparison](standard-package.
   the gateway; implement any required alternative before activation.
 - The current image adapter permits Instagram, Facebook, LinkedIn, X (`twitter`),
   Threads, Bluesky, Pinterest, Telegram, and Discord. Actual connected accounts
-  must verify successfully. Video-only channels need further media/adapter work.
+  must verify successfully. TikTok is an intended target but is not implemented:
+  its provider supports photos/video and requires distinct preview, consent,
+  and creator-privacy handling. Do not enable it by merely editing the allowlist.
 
 ## Access and ownership needed
 

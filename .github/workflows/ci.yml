@@ -55,7 +55,9 @@ jobs:
   validate:
     needs: changes
     if: needs.changes.outputs.run == 'true'
-    runs-on: ubuntu-slim
+    # Retain the established VM for the Lighthouse performance baseline.
+    # Slim scored 0.59–0.75 against the unchanged 0.90 requirement in run 47826295407.
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/lokerbali
@@ -70,32 +72,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - name: Install Chrome for Lighthouse
-        id: chrome
-        uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2
-        with:
-          chrome-version: stable
-          install-dependencies: true
-      - name: Run Lighthouse against job-owned Chrome
-        env:
-          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
-        run: |
-          set -euo pipefail
-          # Attach to a Linux profile explicitly: the launcher's WSL detection
-          # otherwise chooses a nonexistent Windows temporary path on this image.
-          "$CHROME_PATH" --headless --no-sandbox --disable-dev-shm-usage --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 --user-data-dir="$RUNNER_TEMP/lighthouse-profile" about:blank > "$RUNNER_TEMP/lighthouse-chrome.log" 2>&1 &
-          lighthouse_chrome_pid=$!
-          trap 'if kill -0 "$lighthouse_chrome_pid" 2>/dev/null; then kill "$lighthouse_chrome_pid"; fi' EXIT
-          chrome_ready=false
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:9222/json/version > /dev/null; then
-              chrome_ready=true
-              break
-            fi
-            sleep 1
-          done
-          test "$chrome_ready" = true
-          npm run audit:web -- --collect.settings.port=9222
+      - run: npm run audit:web
       - run: npm audit --omit=dev
 
   ci-gate:

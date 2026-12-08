@@ -48,3 +48,10 @@ test('production and writer jobs never use the new CI label', () => {
   }
   assert.doesNotMatch(source, /pull_request_target:/);
 });
+test('CI contracts run explicitly without entering Vitest application discovery', () => {
+  assert.match(source, /node --test \.github\/scripts\/ovh-ci-routing\.node\.mjs/);
+  assert.doesNotMatch(import.meta.url, /\.(test|spec)\./);
+  assert.match(blocks.get('validate'), /name: Select preinstalled isolated Chromium\n\s+if: runner\.environment == 'self-hosted'/);
+  assert.match(blocks.get('validate'), /echo "CHROME_PATH=\$browser" >> "\$GITHUB_ENV"/);
+  assert.match(blocks.get('validate'), /run: npm run audit:web/);
+});

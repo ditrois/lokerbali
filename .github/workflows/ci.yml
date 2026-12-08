@@ -15,7 +15,7 @@ concurrency:
 jobs:
   changes:
     name: Detect relevant changes
-    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/')) && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
+    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.actor == 'nyomanjyotisa' || github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/')) && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
     timeout-minutes: 3
     permissions:
       contents: read
@@ -53,7 +53,7 @@ jobs:
   validate:
     needs: changes
     if: needs.changes.outputs.run == 'true'
-    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/')) && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
+    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.actor == 'nyomanjyotisa' || github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/')) && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
     timeout-minutes: 15
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/lokerbali
@@ -75,7 +75,7 @@ jobs:
     name: CI gate
     if: always()
     needs: [changes, validate]
-    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/')) && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
+    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.actor == 'nyomanjyotisa' || github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/')) && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
     timeout-minutes: 3
     permissions: {}
     steps:

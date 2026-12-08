@@ -22,3 +22,5 @@ manual/scheduled events. A local routing pass is not proof of application tests,
 production activation, successful business automation or physical device checks;
 record the actual GitHub job and deployment result separately. Do not dispatch
 state-changing manual workflows merely to test their runner routing.
+
+Lighthouse must select the executable preinstalled Chromium through `CHROME_PATH` on OVH. Preserve its reports even when assertions fail and investigate the measured regressions; do not lower performance/SEO/accessibility budgets to accommodate a runner migration.

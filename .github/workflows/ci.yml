@@ -27,7 +27,7 @@ jobs:
           fetch-depth: 0
       - name: Test default OVH runner routing
         working-directory: ${{ github.workspace }}
-        run: node --test .github/scripts/ovh-default-routing.test.mjs
+        run: node --test .github/scripts/ovh-default-routing.test.mjs .github/scripts/ovh-browser-runtime.test.mjs
       - name: Keep retired issue workflows absent
         run: |
           ruby -ryaml -e '
@@ -69,7 +69,22 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Select preinstalled isolated Chromium
+        if: runner.environment == 'self-hosted'
+        run: |
+          browser=$(find "${PLAYWRIGHT_BROWSERS_PATH:?}" -type f -path '*/chrome-linux*/chrome' -print -quit)
+          test -n "$browser" && test -x "$browser"
+          "$browser" --version
+          echo "CHROME_PATH=$browser" >> "$GITHUB_ENV"
       - run: npm run audit:web
+      - name: Preserve Lighthouse evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 7
       - run: npm audit --omit=dev
 
   ci-gate:

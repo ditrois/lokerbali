@@ -15,7 +15,7 @@ concurrency:
 jobs:
   changes:
     name: Detect relevant changes
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.actor == 'nyomanjyotisa' || github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') || (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main') && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
     timeout-minutes: 3
     permissions:
       contents: read
@@ -25,6 +25,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Test default OVH runner routing
+        working-directory: ${{ github.workspace }}
+        run: node --test .github/scripts/ovh-default-routing.test.mjs
       - name: Keep retired issue workflows absent
         run: |
           ruby -ryaml -e '
@@ -51,7 +54,7 @@ jobs:
   validate:
     needs: changes
     if: needs.changes.outputs.run == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.actor == 'nyomanjyotisa' || github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') || (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main') && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
     timeout-minutes: 15
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/lokerbali
@@ -73,7 +76,7 @@ jobs:
     name: CI gate
     if: always()
     needs: [changes, validate]
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.actor == 'nyomanjyotisa' || github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') || (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main') && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
     timeout-minutes: 3
     permissions: {}
     steps:

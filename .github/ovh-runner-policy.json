@@ -1,0 +1,21 @@
+{
+  "repository": "ditrois/lokerbali",
+  "branch": "main",
+  "jobs": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "job": "changes",
+      "runner": "ditrois-ci-ovh"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "job": "validate",
+      "runner": "ditrois-ci-ovh"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "job": "ci-gate",
+      "runner": "ditrois-ci-ovh"
+    }
+  ]
+}

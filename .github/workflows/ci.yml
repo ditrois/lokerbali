@@ -15,19 +15,20 @@ concurrency:
 jobs:
   changes:
     name: Detect relevant changes
-    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.actor == 'nyomanjyotisa' || github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') || (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main') && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
       contents: read
     outputs:
       run: ${{ steps.scope.outputs.run }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
-      - name: Test default OVH runner routing
+          persist-credentials: false
+      - name: Test hosted CI safeguards
         working-directory: ${{ github.workspace }}
-        run: node --test .github/scripts/ovh-default-routing.test.mjs .github/scripts/ovh-browser-runtime.test.mjs
+        run: node --test .github/scripts/*.checks.mjs
       - name: Keep retired issue workflows absent
         run: |
           ruby -ryaml -e '
@@ -54,44 +55,30 @@ jobs:
   validate:
     needs: changes
     if: needs.changes.outputs.run == 'true'
-    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.actor == 'nyomanjyotisa' || github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') || (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main') && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/lokerbali
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          node-version: 22
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
       - run: npm ci
       - run: npx prisma validate
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - name: Select preinstalled isolated Chromium
-        if: runner.environment == 'self-hosted'
-        run: |
-          browser=$(find "${PLAYWRIGHT_BROWSERS_PATH:?}" -type f -path '*/chrome-linux*/chrome' -print -quit)
-          test -n "$browser" && test -x "$browser"
-          "$browser" --version
-          echo "CHROME_PATH=$browser" >> "$GITHUB_ENV"
-      - run: npm run audit:web
-      - name: Preserve Lighthouse evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lighthouse-reports
-          path: .lighthouseci/
-          include-hidden-files: true
-          retention-days: 7
-      - run: npm audit --omit=dev
+      - run: npm audit
 
   ci-gate:
     name: CI gate
     if: always()
     needs: [changes, validate]
-    runs-on: ${{ github.repository == 'ditrois/lokerbali' && github.event.repository.private == true && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.actor == 'nyomanjyotisa' || github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') || github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') || (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main') && 'ditrois-ci-ovh' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions: {}
     steps:

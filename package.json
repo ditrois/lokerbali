@@ -7,26 +7,31 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "audit:web": "lhci autorun",
+    "audit:web": "node scripts/check-lighthouse-runtime.mjs && lhci autorun",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
     "@prisma/client": "6.12.0",
-    "next": "16.4.0",
+    "next": "16.4.5",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "resend": "^6.25.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@lhci/cli": {
+      "chrome-launcher": "1.2.3"
+    }
   },
   "devDependencies": {
-    "@lhci/cli": "^0.15.1",
+    "@lhci/cli": "^0.16.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.0",
+    "eslint-config-next": "16.4.5",
     "prisma": "6.12.0",
     "tailwindcss": "^4",
     "typescript": "^5",

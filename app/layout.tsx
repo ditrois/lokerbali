@@ -14,11 +14,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main-content" className="skip-link">Lewati ke konten utama</a>
         <header className="border-b border-[var(--line)] bg-white/95">
           <div className="shell flex h-18 items-center justify-between">
-            <Link href="/" aria-label="LokerBali, halaman utama" className="text-xl font-black tracking-tight">LOKER<span className="text-[var(--green)]">BALI</span></Link>
+            <Link prefetch={false} href="/" aria-label="LokerBali, halaman utama" className="text-xl font-black tracking-tight">LOKER<span className="text-[var(--green)]">BALI</span></Link>
             <nav aria-label="Navigasi utama" className="flex items-center gap-3 text-sm font-semibold sm:gap-5">
-              <Link href="/lowongan" className="hidden sm:inline">Cari lowongan</Link>
-              <Link href="/perusahaan" className="hidden md:inline">Untuk perusahaan</Link>
-              <Link href="/dashboard" className="pill bg-[var(--ink)] px-5 py-3 text-white">Pasang lowongan</Link>
+              <Link prefetch={false} href="/lowongan" className="hidden sm:inline">Cari lowongan</Link>
+              <Link prefetch={false} href="/perusahaan" className="hidden md:inline">Untuk perusahaan</Link>
+              <Link prefetch={false} href="/dashboard" className="pill bg-[var(--ink)] px-5 py-3 text-white">Pasang lowongan</Link>
             </nav>
           </div>
         </header>
@@ -27,9 +27,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="shell flex flex-wrap justify-between gap-6">
             <div><p>© 2026 LokerBali</p><p className="mt-2">Lowongan Bali yang jelas, aman, dan mudah ditemukan.</p></div>
             <nav aria-label="Informasi hukum" className="flex flex-wrap items-start gap-5 font-semibold">
-              <Link href="/privasi">Privasi</Link>
-              <Link href="/ketentuan">Ketentuan</Link>
-              <Link href="/hak-data">Hak data</Link>
+              <Link prefetch={false} href="/privasi">Privasi</Link>
+              <Link prefetch={false} href="/ketentuan">Ketentuan</Link>
+              <Link prefetch={false} href="/hak-data">Hak data</Link>
             </nav>
           </div>
         </footer>

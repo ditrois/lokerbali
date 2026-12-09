@@ -6,15 +6,17 @@ natively, not recreated. Their old URLs redirect for authorized viewers.
 
 Do not publish credentials, customer/applicant data, production database copies,
 or personal attachments in code, public PRs, CI logs or artifacts. Example
-environment variables are not production configuration. The source repository
-must remain private until publication review is complete.
+environment variables are not production configuration. Code and PRs can be
+public after publication review; internal issues remain in the private tracker.
 
 PR CI uses standard GitHub-hosted Ubuntu, pinned actions, read-only permissions
 and non-persisted checkout credentials. It retains application checks,
-production-dependency auditing and all seven Lighthouse pages with unchanged
+full dependency auditing and all seven Lighthouse pages with unchanged
 budgets. Never weaken checks or grant public PRs private-runner access.
 
-As of the December 2026 preparation, the production dependency audit passes;
-development tooling still has outstanding advisories. Do not describe this as a
-clean full dependency audit or merge solely to work around private CI billing.
+The December 2026 preparation upgrades LHCI to 0.16.1 and scopes its
+chrome-launcher dependency to 1.2.3 to remove the obsolete rimraf/glob chain.
+Node 24 compatibility is verified against LHCI's actual Launcher API before
+each browser audit, followed by all seven pages. Never suppress advisories or
+apply incompatible blanket overrides to pass CI.
 No production deployment, credentials or infrastructure are changed here.

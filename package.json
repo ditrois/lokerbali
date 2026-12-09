@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "audit:web": "lhci autorun",
+    "audit:web": "node scripts/check-lighthouse-runtime.mjs && lhci autorun",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -19,8 +19,13 @@
     "resend": "^6.25.0",
     "zod": "^4.6.7"
   },
+  "overrides": {
+    "@lhci/cli": {
+      "chrome-launcher": "1.2.3"
+    }
+  },
   "devDependencies": {
-    "@lhci/cli": "^0.15.1",
+    "@lhci/cli": "^0.16.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

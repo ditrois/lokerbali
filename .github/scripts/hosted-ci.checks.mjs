@@ -10,7 +10,8 @@ test('all CI uses pinned read-only hosted jobs, never private runners',()=>{
  for(const action of source.matchAll(/uses: [^\s]+@([^\s]+)/g))assert.match(action[1],/^[a-f0-9]{40}$/);
 });
 test('application checks, evidence and Lighthouse budgets remain enforced',()=>{
- for(const command of ['npm ci','npx prisma validate','npm run lint','npm run typecheck','npm test','npm run build','npm run audit:web','npm audit --omit=dev'])assert.ok(source.includes(command),command);
+ for(const command of ['npm ci','npx prisma validate','npm run lint','npm run typecheck','npm test','npm run build','npm run audit:web','npm audit'])assert.ok(source.includes(command),command);
+ assert.doesNotMatch(source,/npm audit.*--omit/);
  assert.match(source,/name: Preserve Lighthouse evidence\n\s+if: always\(\)/);
  const config=JSON.parse(readFileSync(new URL('../../lighthouserc.json',import.meta.url)));
  assert.equal(config.ci.assert.assertions['categories:performance'][1].minScore,0.9);

@@ -65,7 +65,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: 22
+          node-version: 24
       - run: npm ci
       - run: npx prisma validate
       - run: npm run lint
@@ -81,7 +81,7 @@ jobs:
           path: .lighthouseci/
           include-hidden-files: true
           retention-days: 7
-      - run: npm audit --omit=dev
+      - run: npm audit
 
   ci-gate:
     name: CI gate

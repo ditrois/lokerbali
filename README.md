@@ -2,6 +2,9 @@
 
 LokerBali is a Bali-focused paid job marketplace. Employers create and pay for job posts, administrators moderate them, and publication creates an idempotent social-distribution job.
 
+Code and pull requests live here. Internal planning and operational issues are
+tracked privately in [ditrois/lokerbali-issues](https://github.com/ditrois/lokerbali-issues).
+
 ## Current foundation
 
 - Responsive Indonesian public marketplace and job details.

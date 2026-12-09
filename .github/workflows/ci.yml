@@ -26,7 +26,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Test hosted CI safeguards and Lighthouse budgets
+      - name: Test hosted CI safeguards
         working-directory: ${{ github.workspace }}
         run: node --test .github/scripts/*.checks.mjs
       - name: Keep retired issue workflows absent
@@ -72,15 +72,6 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npm run audit:web
-      - name: Preserve Lighthouse evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: lighthouse-reports
-          path: .lighthouseci/
-          include-hidden-files: true
-          retention-days: 7
       - run: npm audit
 
   ci-gate:

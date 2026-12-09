@@ -19,3 +19,11 @@ test('application checks, evidence and Lighthouse budgets remain enforced',()=>{
  assert.equal(config.ci.collect.url.length,7);
  assert.doesNotMatch(source,/continue-on-error|npm audit.*\|\|/);
 });
+test('initial navigation does not eagerly prefetch unrelated routes',()=>{
+ for(const path of ['app/layout.tsx','app/page.tsx','components/job-card.tsx']){
+  const source=readFileSync(new URL('../../'+path,import.meta.url),'utf8');
+  const links=[...source.matchAll(/<Link\b[^>]*>/g)];
+  assert.ok(links.length,path);
+  for(const link of links)assert.match(link[0],/prefetch=\{false\}/,path);
+ }
+});

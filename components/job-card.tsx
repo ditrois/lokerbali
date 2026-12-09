@@ -13,7 +13,7 @@ export function JobCard({ job }: { job: Job }) {
       <h2 id={headingId} className="mt-1 text-xl font-black">{job.title}</h2>
       <p className="mt-2 text-sm text-[var(--muted)]">{job.region} · {job.workType} · {job.workplace}</p>
       <p className="mt-5 font-bold">{job.salary}</p>
-      <Link href={`/lowongan/${job.slug}`} aria-label={`Lihat lowongan ${job.title} di ${job.company}`} className="mt-6 inline-block text-sm font-bold text-[var(--green)]">Lihat lowongan <span aria-hidden="true">→</span></Link>
+      <Link prefetch={false} href={`/lowongan/${job.slug}`} aria-label={`Lihat lowongan ${job.title} di ${job.company}`} className="mt-6 inline-block text-sm font-bold text-[var(--green)]">Lihat lowongan <span aria-hidden="true">→</span></Link>
     </article>
   );
 }

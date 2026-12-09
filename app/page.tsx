@@ -21,12 +21,12 @@ export default function Home() {
             <p className="text-sm uppercase tracking-widest text-[var(--lime)]">Untuk perusahaan</p>
             <h2 className="mt-4 text-3xl font-black">Jangkau talenta Bali lebih cepat.</h2>
             <p className="mt-4 leading-7 text-white/70">Satu kali publikasi di website, lalu lowongan siap didistribusikan ke kanal sosial LokerBali.</p>
-            <Link href="/perusahaan" className="cta-lime mt-8 inline-block rounded-full bg-[var(--lime)] px-6 py-3 font-bold">Pelajari caranya</Link>
+            <Link prefetch={false} href="/perusahaan" className="cta-lime mt-8 inline-block rounded-full bg-[var(--lime)] px-6 py-3 font-bold">Pelajari caranya</Link>
           </div>
         </div>
       </section>
       <section className="shell py-20">
-        <div className="mb-8 flex items-end justify-between"><div><p className="font-bold text-[var(--green)]">Terbaru</p><h2 className="text-3xl font-black">Lowongan pilihan minggu ini</h2></div><Link href="/lowongan" className="font-bold">Lihat semua →</Link></div>
+        <div className="mb-8 flex items-end justify-between"><div><p className="font-bold text-[var(--green)]">Terbaru</p><h2 className="text-3xl font-black">Lowongan pilihan minggu ini</h2></div><Link prefetch={false} href="/lowongan" className="font-bold">Lihat semua →</Link></div>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{jobs.slice(0, 6).map((job) => <JobCard key={job.slug} job={job} />)}</div>
       </section>
     </main>
